@@ -9,6 +9,7 @@ import { Tag, Zap, Package, Truck } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { PHOTOS } from "@/lib/unsplash";
 import { cn } from "@/lib/utils";
+import { usePersona } from "@/context/PersonaContext"; // Added
 
 /* ── Countdown ── */
 function useCountdown(hours: number) {
@@ -77,6 +78,7 @@ function fadeUp(delay = 0) {
 
 export function SaverHome() {
   const { addItem } = useCart();
+  const { metadata } = usePersona(); // Hook initialized
   const { h, m, s } = useCountdown(9);
   const [added, setAdded] = useState<string | null>(null);
 
@@ -109,7 +111,7 @@ export function SaverHome() {
             <div className="flex items-center gap-3 flex-wrap">
               <Badge className="bg-nova-coral text-white font-bold text-xs uppercase tracking-wider px-3 py-1 flex items-center gap-1.5">
                 <Zap className="w-3 h-3" />
-                Flash Deal — Ends Today
+                {metadata.title} — {metadata.motivation}
               </Badge>
             </div>
             <div>
@@ -117,9 +119,8 @@ export function SaverHome() {
                 30% OFF<br />
                 <span className="text-nova-coral">Nova Apex Pro</span>
               </h1>
-              <p className="text-nova-light/50 mt-2">
-                Was <span className="line-through">£49.99</span>{" "}
-                — now only <span className="text-white font-bold text-lg">£34.99</span>
+              <p className="text-nova-light/50 mt-2 italic">
+                "{metadata.driver}"
               </p>
             </div>
             <Button
@@ -185,7 +186,7 @@ export function SaverHome() {
               transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
             />
           </div>
-          <p className="text-nova-light/40 text-xs">Add £5.01 more to unlock free shipping</p>
+          <p className="text-nova-light/40 text-xs italic">Maximize your {metadata.motivation.toLowerCase()}</p>
         </div>
       </motion.div>
 
@@ -194,9 +195,9 @@ export function SaverHome() {
         <motion.div {...fadeUp(0.15)} className="flex items-end justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-nova-coral mb-1">
-              Today's Deals
+              Today's Savings Indicators
             </p>
-            <h2 className="text-3xl font-bold text-white">Best value, right now.</h2>
+            <h2 className="text-3xl font-bold text-white">{metadata.emotionalTrigger}</h2>
           </div>
           <span className="text-sm text-nova-light/30">Refreshes daily</span>
         </motion.div>
@@ -244,6 +245,12 @@ export function SaverHome() {
                     <span className="text-lg font-black text-nova-coral">£{d.sale.toFixed(2)}</span>
                     <span className="text-nova-light/30 text-sm line-through">£{d.original.toFixed(2)}</span>
                   </div>
+                </div>
+                {/* Dynamic Logic: Show evaluation criteria if it matches bundle/cost */}
+                <div className="text-[10px] text-nova-light/40 flex flex-col gap-1">
+                    {metadata.evaluationCriteria.slice(0, 2).map(c => (
+                        <span key={c}>✓ {c}</span>
+                    ))}
                 </div>
                 <Button
                   onClick={() => handleAdd(d)}

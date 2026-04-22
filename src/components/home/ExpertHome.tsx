@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PHOTOS } from "@/lib/unsplash";
+import { usePersona } from "@/context/PersonaContext"; // Added
 
 const metrics = [
   { value: "98.2%",    label: "Coil Efficiency"   },
@@ -55,6 +56,8 @@ function fadeUp(delay = 0) {
 }
 
 export function ExpertHome() {
+  const { metadata } = usePersona(); // Hook initialized
+
   return (
     <div className="w-full max-w-6xl mx-auto px-6 py-12 space-y-20">
 
@@ -63,7 +66,7 @@ export function ExpertHome() {
         <div className="space-y-8">
           <motion.div {...fadeUp(0)} className="space-y-2">
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-nova-green">
-              Technical Excellence · 2026 Lineup
+              {metadata.title} · 2026 Lineup
             </p>
             <h1 className="text-5xl sm:text-6xl font-bold text-white leading-[1.05]">
               Precision.<br />
@@ -72,8 +75,8 @@ export function ExpertHome() {
           </motion.div>
 
           <motion.p {...fadeUp(0.1)} className="text-nova-light/55 leading-relaxed max-w-lg">
-            Every Nova device is engineered to an ISO 9001 standard. Ceramic mesh coils,
-            ThermoBalance temperature regulation, and lab-verified formulations — no marketing,
+            Focusing on {metadata.motivation.toLowerCase()}, every Nova device is engineered 
+            to an ISO 9001 standard. Lab-verified formulations — no marketing,
             just measurable performance.
           </motion.p>
 

@@ -4,11 +4,13 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { PHOTOS } from "@/lib/unsplash";
+import { usePersona } from "@/context/PersonaContext";
+import { Badge } from "@/components/ui/badge";
 
 const categories = [
   { name: "Cool & Grounding",  desc: "Mint · Cedar · Eucalyptus",  color: "#1a3a35", accent: "#A6C8C5", img: PHOTOS.explorer[0] },
-  { name: "Dark & Intoxicating", desc: "Plum · Bergamot · Oud",   color: "#2a1030", accent: "#9B72E8", img: PHOTOS.explorer[1] },
-  { name: "Warm & Vibrant",    desc: "Citrus · Amber · Spice",     color: "#2a1200", accent: "#F3A340", img: PHOTOS.explorer[2] },
+  { name: "Dark & Intoxicating", desc: "Plum · Bergamot · Oud",    color: "#2a1030", accent: "#9B72E8", img: PHOTOS.explorer[1] },
+  { name: "Warm & Vibrant",     desc: "Citrus · Amber · Spice",      color: "#2a1200", accent: "#F3A340", img: PHOTOS.explorer[2] },
 ];
 
 const editorial = [
@@ -35,6 +37,8 @@ function fadeIn(delay = 0) {
 }
 
 export function ExplorerHome() {
+  const { metadata } = usePersona(); // Hook initialized
+
   return (
     <div className="w-full">
 
@@ -51,18 +55,17 @@ export function ExplorerHome() {
 
         <div className="absolute inset-0 flex flex-col justify-end px-6 sm:px-12 pb-14 max-w-3xl">
           <motion.p {...fadeIn(0)} className="text-xs font-semibold uppercase tracking-[0.3em] text-nova-violet mb-4">
-            The 2026 Collection
+            {metadata.title} · 2026 Collection
           </motion.p>
           <motion.h1 {...fadeIn(0.1)} className="text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-[1.0]">
             Every exhale,
             <br />
             <span className="bg-gradient-to-r from-nova-violet via-white to-nova-green bg-clip-text text-transparent">
-              a new horizon.
+              {metadata.emotionalTrigger.toLowerCase()}.
             </span>
           </motion.h1>
-          <motion.p {...fadeIn(0.2)} className="mt-6 text-white/70 text-base leading-relaxed max-w-xl">
-            Botanical extracts, precision engineering, and flavours that transport
-            you somewhere extraordinary with every draw.
+          <motion.p {...fadeIn(0.2)} className="mt-6 text-white/70 text-base leading-relaxed max-w-xl italic">
+            "{metadata.driver}"
           </motion.p>
           <motion.div {...fadeIn(0.3)} className="mt-8 flex gap-4 flex-wrap">
             <Button size="lg" className="bg-white text-nova-dark font-semibold hover:bg-white/90 rounded-full px-8">
@@ -140,7 +143,8 @@ export function ExplorerHome() {
                   put down. This month's obsession, hand-selected by our master blender.
                 </p>
                 <div className="flex gap-2 flex-wrap">
-                  {["Dark", "Citrus", "Complex", "Intoxicating"].map(t => (
+                  {/* We can use research criteria as badges here */}
+                  {metadata.evaluationCriteria.slice(0, 4).map(t => (
                     <span key={t} className="text-xs border border-nova-violet/30 rounded-full px-3 py-1 text-nova-light/60">
                       {t}
                     </span>
@@ -160,7 +164,7 @@ export function ExplorerHome() {
             <p className="text-xs font-semibold uppercase tracking-widest text-nova-light/30 mb-2">
               From the Journal
             </p>
-            <h2 className="text-3xl font-bold text-white">Stories worth reading.</h2>
+            <h2 className="text-3xl font-bold text-white">{metadata.roleOfPlatform}</h2>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6">

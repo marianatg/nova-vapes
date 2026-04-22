@@ -21,9 +21,9 @@ const stepMeta: Record<Step, { label: string; icon: React.ReactNode }> = {
 };
 
 const accentCls = {
-  expert:   "bg-nova-green text-nova-dark border-nova-green",
-  explorer: "bg-nova-violet text-white border-nova-violet",
-  saver:    "bg-nova-coral text-white border-nova-coral",
+  expert:   "bg-nova-green hover:bg-nova-green/80 text-nova-dark border-nova-green",
+  explorer: "bg-nova-violet hover:bg-nova-violet/80 text-white border-nova-violet",
+  saver:    "bg-nova-coral hover:bg-nova-coral/80 text-white border-nova-coral",
 };
 
 const textCls = {
