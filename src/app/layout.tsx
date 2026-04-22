@@ -10,12 +10,14 @@ import { MiniCart } from "@/components/cart/MiniCart";
 const sen = Sen({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  variable: '--font-sen',
   display: "swap",
 });
 
 const barlow = Barlow({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  variable: '--font-barlow',
   display: "swap",
 });
 
@@ -32,11 +34,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark"
-      style={{
-        "--font-heading": sen.style.fontFamily,
-        "--font-sans":    barlow.style.fontFamily,
-      } as React.CSSProperties}
+      className={`dark ${sen.variable} ${barlow.variable}`}
     >
       <body className="font-sans antialiased bg-background text-foreground">
         <MotionProvider>
