@@ -52,7 +52,7 @@ export default function RelatedProducts() {
         {/* Header */}
         <div className="flex items-end justify-between mb-10">
           <div>
-            <p className="text-[11px] text-nova-green uppercase tracking-[0.3em] mb-2">
+            <p className="text-xs text-nova-green uppercase tracking-[0.3em] mb-2">
               Also worth exploring
             </p>
             <h2
@@ -92,7 +92,7 @@ export default function RelatedProducts() {
 
                 {p.tag && (
                   <div className="absolute top-3 left-3">
-                    <Badge className="bg-nova-green text-nova-dark text-[10px] font-semibold">
+                    <Badge className="bg-nova-green text-nova-dark text-xs font-semibold">
                       {p.tag}
                     </Badge>
                   </div>
@@ -112,10 +112,10 @@ export default function RelatedProducts() {
                   <p className="font-semibold text-white text-sm">{p.name}</p>
                   <p className="text-nova-green font-semibold text-sm">{p.price}</p>
                 </div>
-                <p className="text-[11px] text-nova-light/35">{p.tagline}</p>
+                <p className="text-xs text-nova-light/35">{p.tagline}</p>
                 <div className="flex items-center gap-1.5 pt-0.5">
                   <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
-                  <span className="text-[11px] text-nova-light/35">{p.rating}</span>
+                  <span className="text-xs text-nova-light/35">{p.rating}</span>
                 </div>
               </div>
             </motion.div>

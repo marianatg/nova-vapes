@@ -126,7 +126,7 @@ export function CheckoutFlow() {
                 )}>
                   {done ? <Check className="w-4 h-4" /> : stepMeta[s].icon}
                 </div>
-                <span className={cn("text-[10px] uppercase tracking-wider", active ? txt : "text-nova-light/30")}>
+                <span className={cn("text-xs uppercase tracking-wider", active ? txt : "text-nova-light/30")}>
                   {stepMeta[s].label}
                 </span>
               </div>
@@ -220,7 +220,7 @@ export function CheckoutFlow() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-semibold text-white truncate">{item.name}</p>
-                          <p className="text-[10px] text-nova-light/35">Qty {item.quantity}</p>
+                          <p className="text-xs text-nova-light/35">Qty {item.quantity}</p>
                         </div>
                         <p className="text-xs font-semibold text-white">£{(item.price * item.quantity).toFixed(2)}</p>
                       </div>
@@ -251,7 +251,7 @@ export function CheckoutFlow() {
               <div key={item.id} className="flex items-center gap-3">
                 <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/10">
                   <Image src={item.image} alt={item.name} fill className="object-cover" />
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-white/20 text-[9px] font-bold text-white flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[1.25rem] h-5 px-1 rounded-full bg-white/20 text-xs font-bold text-white flex items-center justify-center">
                     {item.quantity}
                   </span>
                 </div>
@@ -280,7 +280,7 @@ export function CheckoutFlow() {
               <span>Total</span><span>£{total.toFixed(2)}</span>
             </div>
           </div>
-          <p className="text-[10px] text-nova-light/20 text-center">
+          <p className="text-xs text-nova-light/20 text-center">
             🔒 Secure checkout · Free returns · 18+ only
           </p>
         </div>

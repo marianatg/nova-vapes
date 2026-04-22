@@ -151,13 +151,13 @@ export default function ProductTabs() {
               <Table>
                 <TableHeader>
                   <TableRow className="border-white/[0.07] bg-white/[0.025] hover:bg-white/[0.025]">
-                    <TableHead className="text-nova-light/40 text-[11px] uppercase tracking-wider font-medium w-[38%]">
+                    <TableHead className="text-nova-light/40 text-xs uppercase tracking-wider font-medium w-[38%]">
                       Parameter
                     </TableHead>
-                    <TableHead className="text-nova-light/40 text-[11px] uppercase tracking-wider font-medium">
+                    <TableHead className="text-nova-light/40 text-xs uppercase tracking-wider font-medium">
                       Value
                     </TableHead>
-                    <TableHead className="text-nova-light/40 text-[11px] uppercase tracking-wider font-medium text-right">
+                    <TableHead className="text-nova-light/40 text-xs uppercase tracking-wider font-medium text-right">
                       Note
                     </TableHead>
                   </TableRow>
@@ -173,7 +173,7 @@ export default function ProductTabs() {
                     >
                       <TableCell className="font-medium text-sm text-nova-light/75">{s.param}</TableCell>
                       <TableCell className="font-mono text-sm text-nova-green">{s.value}</TableCell>
-                      <TableCell className="text-[11px] text-nova-light/30 text-right">{s.note}</TableCell>
+                      <TableCell className="text-xs text-nova-light/30 text-right">{s.note}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -184,7 +184,7 @@ export default function ProductTabs() {
                 <Badge
                   key={t}
                   variant="outline"
-                  className="border-nova-green/[0.2] text-nova-green/60 text-[10px] tracking-wide"
+                  className="border-nova-green/[0.2] text-nova-green/60 text-xs tracking-wide"
                 >
                   {t}
                 </Badge>
@@ -212,7 +212,7 @@ export default function ProductTabs() {
                     <Star key={i} className="w-3 h-3 fill-nova-coral text-nova-coral" />
                   ))}
                 </div>
-                <p className="text-[10px] text-nova-light/30 mt-1.5">2,418 reviews</p>
+                <p className="text-xs text-nova-light/30 mt-1.5">2,418 reviews</p>
               </div>
 
               <div className="flex-1 space-y-2 max-w-xs pt-1">
@@ -221,7 +221,7 @@ export default function ProductTabs() {
                   { s: 3, pct: 3  }, { s: 2, pct: 0 }, { s: 1, pct: 1 },
                 ].map(({ s, pct }) => (
                   <div key={s} className="flex items-center gap-2.5">
-                    <span className="text-[11px] text-nova-light/30 w-3 text-right">{s}</span>
+                    <span className="text-xs text-nova-light/30 w-3 text-right">{s}</span>
                     <div className="flex-1 h-0.5 bg-white/[0.06] rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
@@ -230,7 +230,7 @@ export default function ProductTabs() {
                         className="h-full bg-nova-coral rounded-full"
                       />
                     </div>
-                    <span className="text-[11px] text-nova-light/25 w-8">{pct}%</span>
+                    <span className="text-xs text-nova-light/25 w-8">{pct}%</span>
                   </div>
                 ))}
               </div>
@@ -254,12 +254,12 @@ export default function ProductTabs() {
                         ))}
                       </div>
                       <p className="font-semibold text-white text-sm">{r.name}</p>
-                      <p className="text-[10px] text-nova-light/30 mt-0.5">{r.date}</p>
+                      <p className="text-xs text-nova-light/30 mt-0.5">{r.date}</p>
                     </div>
                     {r.verified && (
                       <Badge
                         variant="outline"
-                        className="border-nova-green/[0.2] text-nova-green/55 text-[10px] shrink-0"
+                        className="border-nova-green/[0.2] text-nova-green/55 text-xs shrink-0"
                       >
                         Verified
                       </Badge>

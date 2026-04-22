@@ -218,7 +218,7 @@ export function ExpertPanel() {
               {warnings.map(w => {
                 const st = selectedDevice === "pod" ? w.pod : w.refillable;
                 return (
-                  <p key={w.sku} className="text-[11px] text-nova-light/55 leading-snug">
+                  <p key={w.sku} className="text-xs text-nova-light/55 leading-snug">
                     · <span className="font-mono text-nova-coral/70">{w.sku}</span>{" "}
                     {w.consumable} — {st === "warning"
                       ? "High-VG detected: increased coil wear expected on high-resistance pods."
@@ -235,11 +235,11 @@ export function ExpertPanel() {
           <Table>
             <TableHeader>
               <TableRow className="border-white/[0.06] bg-white/[0.025] hover:bg-white/[0.025]">
-                <TableHead className="text-nova-light/35 text-[11px] uppercase tracking-wider font-medium w-[36%]">Consumable</TableHead>
-                <TableHead className="text-nova-light/35 text-[11px] uppercase tracking-wider font-medium w-[14%]">SKU</TableHead>
+                <TableHead className="text-nova-light/35 text-xs uppercase tracking-wider font-medium w-[36%]">Consumable</TableHead>
+                <TableHead className="text-nova-light/35 text-xs uppercase tracking-wider font-medium w-[14%]">SKU</TableHead>
                 <TableHead
                   className={cn(
-                    "text-[11px] uppercase tracking-wider font-medium transition-colors duration-300",
+                    "text-xs uppercase tracking-wider font-medium transition-colors duration-300",
                     selectedDevice === "pod" ? "text-nova-green" : "text-nova-light/25"
                   )}
                 >
@@ -247,7 +247,7 @@ export function ExpertPanel() {
                 </TableHead>
                 <TableHead
                   className={cn(
-                    "text-[11px] uppercase tracking-wider font-medium transition-colors duration-300",
+                    "text-xs uppercase tracking-wider font-medium transition-colors duration-300",
                     selectedDevice === "refillable" ? "text-nova-green" : "text-nova-light/25"
                   )}
                 >
@@ -266,7 +266,7 @@ export function ExpertPanel() {
                     className="border-white/[0.04] hover:bg-white/[0.02] transition-colors"
                   >
                     <TableCell className="font-medium text-sm text-nova-light/75">{m.consumable}</TableCell>
-                    <TableCell className="font-mono text-[11px] text-nova-light/30">{m.sku}</TableCell>
+                    <TableCell className="font-mono text-xs text-nova-light/30">{m.sku}</TableCell>
                     <TableCell>
                       <span
                         className={cn(
@@ -296,7 +296,7 @@ export function ExpertPanel() {
           </Table>
         </div>
 
-        <p className="text-[10px] text-nova-light/20 leading-snug">
+        <p className="text-xs text-nova-light/20 leading-snug">
           * Compatibility ratings are based on coil resistance, VG/PG viscosity, and wicking capacity.
           High-VG liquids (≥70% VG) require coil resistance ≤0.8Ω for optimal performance.
         </p>

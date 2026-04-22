@@ -36,7 +36,7 @@ export default function StickyBar({
               </div>
               <div className="min-w-0">
                 <p className="font-semibold text-white text-xs leading-none">Nova Apex Pro</p>
-                <p className="text-[10px] text-nova-light/35 mt-0.5 truncate">{selectedFlavor}</p>
+                <p className="text-xs text-nova-light/35 mt-0.5 truncate">{selectedFlavor}</p>
               </div>
             </div>
 

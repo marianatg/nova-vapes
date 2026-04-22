@@ -160,7 +160,7 @@ export function SaverHome() {
             </div>
             <div className="flex gap-2 justify-center mt-1.5">
               {["HRS", "MIN", "SEC"].map(l => (
-                <span key={l} className="text-[9px] text-nova-light/25 uppercase tracking-wider w-14 text-center">{l}</span>
+                <span key={l} className="text-xs text-nova-light/25 uppercase tracking-wider w-14 text-center">{l}</span>
               ))}
             </div>
           </div>
@@ -247,7 +247,7 @@ export function SaverHome() {
                   </div>
                 </div>
                 {/* Dynamic Logic: Show evaluation criteria if it matches bundle/cost */}
-                <div className="text-[10px] text-nova-light/40 flex flex-col gap-1">
+                <div className="text-xs text-nova-light/40 flex flex-col gap-1">
                     {metadata.evaluationCriteria.slice(0, 2).map(c => (
                         <span key={c}>✓ {c}</span>
                     ))}

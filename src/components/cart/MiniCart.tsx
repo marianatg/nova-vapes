@@ -58,7 +58,7 @@ function ExpertCart() {
               <AlertTriangle className="w-4 h-4 text-nova-coral shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-semibold text-nova-coral">Compatibility Warning</p>
-                <p className="text-[11px] text-nova-light/60 mt-0.5 leading-snug">
+                <p className="text-xs text-nova-light/60 mt-0.5 leading-snug">
                   High-VG {item.vgRatio} liquid detected for {item.resistance} Pod.
                   Reduced vapour density and coil longevity expected.
                 </p>
@@ -80,8 +80,8 @@ function ExpertCart() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-semibold text-white leading-tight truncate">{item.name}</p>
-                <p className="text-[10px] text-nova-green/70 font-mono mt-0.5">{item.sku}</p>
-                <p className="text-[10px] text-nova-light/35 mt-0.5">{item.flavor}</p>
+                <p className="text-xs text-nova-green/70 font-mono mt-0.5">{item.sku}</p>
+                <p className="text-xs text-nova-light/35 mt-0.5">{item.flavor}</p>
               </div>
               <button
                 onClick={() => removeItem(item.id)}
@@ -101,7 +101,7 @@ function ExpertCart() {
                 <span
                   key={label}
                   className={cn(
-                    "text-[10px] font-mono rounded-md px-1.5 py-0.5 border",
+                    "text-xs font-mono rounded-md px-1.5 py-0.5 border",
                     warn
                       ? "border-nova-coral/40 text-nova-coral/80 bg-nova-coral/10"
                       : "border-white/10 text-nova-light/40 bg-white/[0.03]"
@@ -122,7 +122,7 @@ function ExpertCart() {
                 >
                   <Minus className="w-2.5 h-2.5 text-white/50" />
                 </button>
-                <span className="w-6 text-center text-[11px] font-medium text-white select-none">{item.quantity}</span>
+                <span className="w-6 text-center text-xs font-medium text-white select-none">{item.quantity}</span>
                 <button
                   onClick={() => updateQty(item.id, item.quantity + 1)}
                   className="px-2.5 py-1.5 hover:bg-white/[0.06] transition-colors"
@@ -172,13 +172,13 @@ function ExplorerCart() {
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <p className="text-[11px] text-accent/80">{item.flavor}</p>
+              <p className="text-xs text-accent/80">{item.flavor}</p>
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center rounded-full border border-white/[0.1] overflow-hidden">
                   <button onClick={() => updateQty(item.id, item.quantity - 1)} className="px-2 py-1 hover:bg-white/[0.06] transition-colors">
                     <Minus className="w-2.5 h-2.5 text-white/40" />
                   </button>
-                  <span className="w-5 text-center text-[11px] font-medium text-white select-none">{item.quantity}</span>
+                  <span className="w-6 text-center text-xs font-medium text-white select-none">{item.quantity}</span>
                   <button onClick={() => updateQty(item.id, item.quantity + 1)} className="px-2 py-1 hover:bg-white/[0.06] transition-colors">
                     <Plus className="w-2.5 h-2.5 text-white/40" />
                   </button>
@@ -196,7 +196,7 @@ function ExplorerCart() {
         <div>
           <div className="flex items-center gap-2 mb-3">
             <Sparkles className="w-3.5 h-3.5 text-accent" />
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">
               Complete the Vibe
             </p>
           </div>
@@ -208,11 +208,11 @@ function ExplorerCart() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-semibold text-white truncate">{s.name}</p>
-                  <p className="text-[10px] text-nova-light/35">{s.flavor}</p>
+                  <p className="text-xs text-nova-light/35">{s.flavor}</p>
                 </div>
                 <div className="text-right shrink-0">
                   <p className="text-xs font-semibold text-accent">{s.price}</p>
-                  <p className="text-[10px] text-nova-light/30 group-hover:text-accent/60 transition-colors">+ Add</p>
+                  <p className="text-xs text-nova-light/30 group-hover:text-accent/60 transition-colors">+ Add</p>
                 </div>
               </div>
             ))}
@@ -253,7 +253,7 @@ function SaverCart() {
               </p>
             </div>
             {discountPct > 0 && (
-              <Badge className="bg-secondary/20 text-secondary border-secondary/30 text-[10px] font-bold px-2">
+              <Badge className="bg-secondary/20 text-secondary border-secondary/30 text-xs font-bold px-2">
                 -{(discountPct * 100).toFixed(0)}% active
               </Badge>
             )}
@@ -270,7 +270,7 @@ function SaverCart() {
           </div>
 
           {/* Tier markers */}
-          <div className="flex justify-between text-[10px] text-nova-light/30">
+          <div className="flex justify-between text-xs text-nova-light/30">
             <span className={cn(totalQty >= 1 && "text-secondary font-semibold")}>1 item</span>
             <span className={cn(totalQty >= 2 && "text-secondary font-semibold")}>2 · 10% off</span>
             <span className={cn(totalQty >= 3 && "text-secondary font-semibold")}>3 · 15% off</span>
@@ -289,13 +289,13 @@ function SaverCart() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-white truncate">{item.name}</p>
-              <p className="text-[10px] text-nova-light/40">{item.flavor}</p>
+              <p className="text-xs text-nova-light/40">{item.flavor}</p>
             </div>
             <div className="inline-flex items-center rounded-full border border-white/[0.1] overflow-hidden">
               <button onClick={() => updateQty(item.id, item.quantity - 1)} className="px-2 py-1.5 hover:bg-white/[0.06] transition-colors">
                 <Minus className="w-2.5 h-2.5 text-white/40" />
               </button>
-              <span className="w-5 text-center text-[11px] font-medium text-white select-none">{item.quantity}</span>
+              <span className="w-6 text-center text-xs font-medium text-white select-none">{item.quantity}</span>
               <button onClick={() => updateQty(item.id, item.quantity + 1)} className="px-2 py-1.5 hover:bg-white/[0.06] transition-colors">
                 <Plus className="w-2.5 h-2.5 text-white/40" />
               </button>
@@ -346,7 +346,7 @@ function CartFooter({
         <span className="text-xs text-nova-light/40">Total</span>
         <div className="text-right">
           {savingsAmount > 0 && (
-            <p className="text-[10px] text-nova-light/30 line-through leading-none mb-0.5">
+            <p className="text-xs text-nova-light/30 line-through leading-none mb-0.5">
               £{subtotal.toFixed(2)}
             </p>
           )}
@@ -359,7 +359,7 @@ function CartFooter({
           Proceed to Checkout
         </Button>
       </Link>
-      <p className="text-center text-[10px] text-nova-light/20">Free shipping · 30-day returns · Secure checkout</p>
+      <p className="text-center text-xs text-nova-light/20">Free shipping · 30-day returns · Secure checkout</p>
     </div>
   );
 }
@@ -403,7 +403,7 @@ export function MiniCart() {
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-4 h-4 text-nova-green" />
                 <span className="font-semibold text-white text-sm">{personaLabel}</span>
-                <span className="rounded-full bg-nova-green/20 text-nova-green text-[10px] font-bold px-2 py-0.5">
+                <span className="rounded-full bg-nova-green/20 text-nova-green text-xs font-bold px-2 py-0.5">
                   {totalQty}
                 </span>
               </div>

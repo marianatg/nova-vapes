@@ -48,7 +48,7 @@ export default function RootLayout({
               <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-sm text-nova-light/30">
                   <div className="w-5 h-5 rounded-full bg-nova-green/20 flex items-center justify-center">
-                    <span className="text-nova-green font-black text-[10px]">N</span>
+                    <span className="text-nova-green font-black text-xs">N</span>
                   </div>
                   <span>© 2026 Nova Vapes. All rights reserved.</span>
                 </div>

@@ -183,7 +183,7 @@ export function ExplorerHome() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/60 to-transparent" />
                   <div className="absolute top-4 left-4">
-                    <span className="text-[10px] font-semibold uppercase tracking-widest text-nova-violet bg-nova-dark/80 px-3 py-1 rounded-full">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-nova-violet bg-nova-dark/80 px-3 py-1 rounded-full">
                       {e.label}
                     </span>
                   </div>

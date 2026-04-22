@@ -65,7 +65,7 @@ export function ExpertHome() {
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div className="space-y-8">
           <motion.div {...fadeUp(0)} className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-nova-green">
+            <p className="text-xs font-semibold uppercase tracking-[0.35em] text-nova-green">
               {metadata.title} · 2026 Lineup
             </p>
             <h1 className="text-5xl sm:text-6xl font-bold text-white leading-[1.05]">
@@ -119,7 +119,7 @@ export function ExpertHome() {
       {/* ── Device Comparison ── */}
       <div className="space-y-6">
         <motion.div {...fadeUp(0.25)}>
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-nova-green mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-nova-green mb-2">
             Device Lineup
           </p>
           <h2 className="text-3xl font-bold text-white">Choose your platform.</h2>
@@ -158,7 +158,7 @@ export function ExpertHome() {
                     ].map(({ v, l }) => (
                       <div key={l} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2">
                         <p className="text-xs font-mono text-nova-green/80">{v}</p>
-                        <p className="text-[9px] text-nova-light/30 mt-0.5 uppercase tracking-wider">{l}</p>
+                        <p className="text-xs text-nova-light/30 mt-0.5 uppercase tracking-wider">{l}</p>
                       </div>
                     ))}
                   </div>

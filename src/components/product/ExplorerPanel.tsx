@@ -188,7 +188,7 @@ export function ExplorerPanel() {
                         {flavor.tags.map(tag => (
                           <span
                             key={tag}
-                            className="text-[10px] border border-white/20 rounded-full px-2.5 py-1 text-white/60 backdrop-blur-sm"
+                            className="text-xs border border-white/20 rounded-full px-2.5 py-1 text-white/60 backdrop-blur-sm"
                           >
                             {tag}
                           </span>
@@ -197,7 +197,7 @@ export function ExplorerPanel() {
 
                       {/* Name + headline */}
                       <div>
-                        <h4 className="text-[11px] font-semibold uppercase tracking-widest mb-1" style={{ color: flavor.accent }}>
+                        <h4 className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: flavor.accent }}>
                           {flavor.headline}
                         </h4>
                         <p className="text-2xl font-bold text-white leading-tight">{flavor.name}</p>

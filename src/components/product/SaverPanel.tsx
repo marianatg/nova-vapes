@@ -135,7 +135,7 @@ export function SaverPanel() {
                 className="rounded-xl border border-secondary/40 bg-secondary/20 px-5 py-3 text-center"
               >
                 <p className="text-2xl font-black text-secondary">{TIERS[currentTierIdx].pct}%</p>
-                <p className="text-[10px] text-nova-light/40 uppercase tracking-wider mt-0.5">Discount Active</p>
+                <p className="text-xs text-nova-light/40 uppercase tracking-wider mt-0.5">Discount Active</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -167,7 +167,7 @@ export function SaverPanel() {
                   transition={{ duration: 0.4 }}
                 />
                 <span className={cn(
-                  "text-[10px] text-center transition-colors duration-300",
+                  "text-xs text-center transition-colors duration-300",
                   selectedUnits >= tier.minUnits ? "text-secondary font-semibold" : "text-nova-light/25"
                 )}>
                   {tier.minUnits === 1 ? "1 unit" : `${tier.minUnits} units`}
@@ -245,7 +245,7 @@ export function SaverPanel() {
                 <ul className="space-y-2">
                   {b.perks.map(perk => (
                     <li key={perk} className="flex items-center gap-2 text-sm text-nova-light/50">
-                      <span className="w-4 h-4 rounded-full bg-secondary/20 text-secondary flex items-center justify-center text-[10px] font-bold shrink-0">
+                      <span className="w-4 h-4 rounded-full bg-secondary/20 text-secondary flex items-center justify-center text-xs font-bold shrink-0">
                         ✓
                       </span>
                       {perk}

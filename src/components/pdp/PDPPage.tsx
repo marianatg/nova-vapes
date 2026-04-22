@@ -107,7 +107,7 @@ export function PDPPage({ product }: { product: Product }) {
             <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/40 to-transparent" />
             <div className="absolute bottom-4 left-4 flex gap-2 flex-wrap">
               {["ISO 9001", "TPD Compliant"].map(t => (
-                <Badge key={t} className={cn("font-semibold text-[10px]", persona === "expert" ? "bg-nova-green text-nova-dark" : "bg-white/15 text-white")}>
+                <Badge key={t} className={cn("font-semibold text-xs", persona === "expert" ? "bg-nova-green text-nova-dark" : "bg-white/15 text-white")}>
                   {t}
                 </Badge>
               ))}
@@ -129,7 +129,7 @@ export function PDPPage({ product }: { product: Product }) {
               ].map(({ v, l }) => (
                 <div key={l}>
                   <p className="text-nova-green font-bold text-lg">{v}</p>
-                  <p className="text-[10px] text-nova-light/35 mt-0.5">{l}</p>
+                  <p className="text-xs text-nova-light/35 mt-0.5">{l}</p>
                 </div>
               ))}
             </motion.div>
@@ -237,7 +237,7 @@ export function PDPPage({ product }: { product: Product }) {
           {/* Trust */}
           <div className="flex flex-wrap gap-2 pt-1">
             {["Free Delivery", "30-Day Returns", "ISO 9001"].map(t => (
-              <Badge key={t} variant="outline" className="border-white/[0.08] text-nova-light/30 text-[10px] font-normal">{t}</Badge>
+              <Badge key={t} variant="outline" className="border-white/[0.08] text-nova-light/30 text-xs font-normal">{t}</Badge>
             ))}
           </div>
         </motion.div>
@@ -254,7 +254,7 @@ export function PDPPage({ product }: { product: Product }) {
           >
             <div className="flex items-end justify-between">
               <div>
-                <p className={cn("text-[11px] font-semibold uppercase tracking-widest mb-1", cls.text)}>
+                <p className={cn("text-xs font-semibold uppercase tracking-widest mb-1", cls.text)}>
                   Compatible Consumables
                 </p>
                 <h2 className="text-2xl font-bold text-white">Works with this device</h2>
@@ -283,7 +283,7 @@ export function PDPPage({ product }: { product: Product }) {
                         <p className="font-semibold text-white text-xs leading-tight">{c.name}</p>
                         <div className="flex justify-between items-center mt-1.5">
                           <span className={cn("text-xs font-bold", cls.text)}>£{c.price.toFixed(2)}</span>
-                          {c.nicotine && <span className="text-[10px] text-nova-light/30 font-mono">{c.nicotine}</span>}
+                          {c.nicotine && <span className="text-xs text-nova-light/30 font-mono">{c.nicotine}</span>}
                         </div>
                       </div>
                     </div>

@@ -85,7 +85,7 @@ export default function ProductDetailPage() {
               className="flex items-center gap-3"
             >
               <span className="w-8 h-px bg-nova-green block shrink-0" />
-              <span className="text-nova-green text-[11px] font-semibold uppercase tracking-[0.35em]">
+              <span className="text-nova-green text-xs font-semibold uppercase tracking-[0.35em]">
                 Nova Apex Pro
               </span>
             </motion.div>
@@ -135,7 +135,7 @@ export default function ProductDetailPage() {
               ].map(({ v, l }, i) => (
                 <div key={l} className={cn("space-y-0.5", i > 0 && "border-l border-white/[0.08] pl-5 sm:pl-9")}>
                   <p className="text-xl sm:text-2xl font-semibold text-white">{v}</p>
-                  <p className="text-[10px] text-nova-light/35 uppercase tracking-[0.2em]">{l}</p>
+                  <p className="text-xs text-nova-light/35 uppercase tracking-[0.2em]">{l}</p>
                 </div>
               ))}
             </motion.div>
@@ -147,7 +147,7 @@ export default function ProductDetailPage() {
               transition={{ delay: 0.42 }}
               className="space-y-3"
             >
-              <p className="text-[11px] text-nova-light/35 uppercase tracking-[0.25em]">
+              <p className="text-xs text-nova-light/35 uppercase tracking-[0.25em]">
                 Flavour —{" "}
                 <span className="text-nova-green">{selectedFlavor.name}</span>
                 <span className="text-nova-light/25 ml-2">· {selectedFlavor.desc}</span>
@@ -232,7 +232,7 @@ export default function ProductDetailPage() {
                 <Badge
                   key={t}
                   variant="outline"
-                  className="border-white/[0.08] text-nova-light/30 text-[10px] tracking-wide font-normal py-1"
+                  className="border-white/[0.08] text-nova-light/30 text-xs tracking-wide font-normal py-1"
                 >
                   {t}
                 </Badge>
@@ -294,7 +294,7 @@ export default function ProductDetailPage() {
               className="absolute -right-2 sm:-right-8 top-[20%] rounded-2xl border border-nova-green/[0.15] bg-nova-dark/90 backdrop-blur-md px-4 py-3 text-right"
             >
               <p className="text-nova-green text-xl font-bold leading-none">98.2%</p>
-              <p className="text-nova-light/35 text-[10px] mt-1 tracking-widest">Efficiency</p>
+              <p className="text-nova-light/35 text-xs mt-1 tracking-widest">Efficiency</p>
             </motion.div>
 
             {/* Floating badge — rating */}
@@ -305,7 +305,7 @@ export default function ProductDetailPage() {
               className="absolute -left-2 sm:-left-8 bottom-[26%] rounded-2xl border border-white/[0.08] bg-nova-dark/90 backdrop-blur-md px-4 py-3"
             >
               <p className="text-white text-xl font-bold leading-none">4.9 ★</p>
-              <p className="text-nova-light/35 text-[10px] mt-1 tracking-widest">2.4k Reviews</p>
+              <p className="text-nova-light/35 text-xs mt-1 tracking-widest">2.4k Reviews</p>
             </motion.div>
 
             {/* Price pill */}
@@ -327,7 +327,7 @@ export default function ProductDetailPage() {
           transition={{ delay: 1.6 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-[9px] text-nova-light/20 uppercase tracking-[0.35em]">Scroll</span>
+          <span className="text-xs text-nova-light/20 uppercase tracking-[0.35em]">Scroll</span>
           <motion.div
             animate={{ scaleY: [1, 0.3, 1], opacity: [0.3, 0.8, 0.3] }}
             transition={{ duration: 1.8, repeat: Infinity }}

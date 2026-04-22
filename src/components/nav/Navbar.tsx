@@ -95,7 +95,7 @@ export function Navbar() {
             <ShoppingBag className="w-4 h-4 text-nova-light/60" />
             {totalQty > 0 && (
               <span className={cn(
-                "absolute -top-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold select-none",
+                "absolute -top-1.5 -right-1.5 min-w-[1.25rem] h-5 px-1 rounded-full flex items-center justify-center text-xs font-bold select-none",
                 badgeColor[persona]
               )}>
                 {totalQty}

@@ -90,14 +90,14 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-white text-sm leading-tight">{product.name}</p>
-                <p className="text-[10px] text-nova-light/35 mt-0.5">{product.tagline}</p>
+                <p className="text-xs text-nova-light/35 mt-0.5">{product.tagline}</p>
               </div>
               <p className="text-nova-green font-bold text-sm shrink-0">£{product.price.toFixed(2)}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[product.resistance, product.wattage, product.battery, product.vgPg, product.nicotine]
                 .filter(Boolean).map(v => (
-                  <span key={v} className="text-[10px] font-mono border border-white/10 bg-white/[0.03] text-nova-light/50 rounded px-1.5 py-0.5">
+                  <span key={v} className="text-xs font-mono border border-white/10 bg-white/[0.03] text-nova-light/50 rounded px-1.5 py-0.5">
                     {v}
                   </span>
                 ))}
@@ -105,7 +105,7 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
                 <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
-                <span className="text-[11px] text-nova-light/40">{product.rating} · {product.reviewCount.toLocaleString()}</span>
+                <span className="text-xs text-nova-light/40">{product.rating} · {product.reviewCount.toLocaleString()}</span>
               </div>
               <button
                 onClick={handleAdd}
@@ -141,7 +141,7 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
             <div className="absolute inset-0 bg-nova-violet/[0.12] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             {product.tag && (
               <div className="absolute top-3 left-3">
-                <Badge className="bg-nova-violet text-white font-semibold text-[10px]">{product.tag}</Badge>
+                <Badge className="bg-nova-violet text-white font-semibold text-xs">{product.tag}</Badge>
               </div>
             )}
             <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
@@ -158,10 +158,10 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
               <p className="font-semibold text-white text-sm leading-tight">{product.name}</p>
               <p className="text-nova-violet font-bold text-sm">£{product.price.toFixed(2)}</p>
             </div>
-            <p className="text-[11px] text-nova-light/40 italic">{product.tagline}</p>
+            <p className="text-xs text-nova-light/40 italic">{product.tagline}</p>
             <div className="flex items-center gap-1 pt-0.5">
               <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
-              <span className="text-[11px] text-nova-light/35">{product.rating}</span>
+              <span className="text-xs text-nova-light/35">{product.rating}</span>
             </div>
           </div>
         </motion.div>
@@ -187,7 +187,7 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
           <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/70 to-transparent" />
           {product.tag && (
             <div className="absolute top-3 left-3">
-              <Badge className="bg-nova-coral text-white font-bold text-[10px]">{product.tag}</Badge>
+              <Badge className="bg-nova-coral text-white font-bold text-xs">{product.tag}</Badge>
             </div>
           )}
           {savings > 0 && (
@@ -260,7 +260,7 @@ export function CategoryPage({ slug }: { slug: string }) {
         className="flex items-end justify-between gap-4 flex-wrap"
       >
         <div>
-          <p className={cn("text-[11px] font-semibold uppercase tracking-[0.3em] mb-2", colClass.text)}>
+          <p className={cn("text-xs font-semibold uppercase tracking-[0.3em] mb-2", colClass.text)}>
             Nova Vapes · {meta.title}
           </p>
           <h1 className="text-4xl font-bold text-white">{meta.title}</h1>
