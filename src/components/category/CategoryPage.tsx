@@ -1,0 +1,332 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { Star, SlidersHorizontal, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { usePersona } from "@/context/PersonaContext";
+import { useCart } from "@/context/CartContext";
+import { products, categoryMeta, type Product, type ProductCategory } from "@/lib/data";
+import { cn } from "@/lib/utils";
+
+const slugToCategory: Record<string, ProductCategory> = {
+  devices:  "device",
+  pods:     "pod",
+  eliquids: "eliquid",
+};
+
+type SortKey = "default" | "price-asc" | "price-desc" | "rating" | "savings";
+
+const sortLabels: Record<string, string> = {
+  default:     "Featured",
+  "price-asc": "Price: Low → High",
+  "price-desc":"Price: High → Low",
+  rating:      "Top Rated",
+  savings:     "Biggest Savings",
+};
+
+/* Per-persona default sort */
+const personaDefaultSort: Record<string, SortKey> = {
+  expert:   "rating",
+  explorer: "default",
+  saver:    "savings",
+};
+
+/* Persona accent colours */
+const accent: Record<string, string> = {
+  expert:   "nova-green",
+  explorer: "nova-violet",
+  saver:    "nova-coral",
+};
+
+function sortProducts(items: Product[], key: SortKey): Product[] {
+  const copy = [...items];
+  if (key === "price-asc")  return copy.sort((a, b) => a.price - b.price);
+  if (key === "price-desc") return copy.sort((a, b) => b.price - a.price);
+  if (key === "rating")     return copy.sort((a, b) => b.rating - a.rating);
+  if (key === "savings")    return copy.sort((a, b) =>
+    ((b.originalPrice ?? b.price) - b.price) - ((a.originalPrice ?? a.price) - a.price)
+  );
+  return copy;
+}
+
+function ProductCard({ product, persona }: { product: Product; persona: string }) {
+  const { addItem } = useCart();
+  const [added, setAdded] = useState(false);
+  const col = accent[persona];
+
+  function handleAdd(e: React.MouseEvent) {
+    e.preventDefault();
+    setAdded(true);
+    addItem({
+      id: product.slug,
+      name: product.name,
+      sku: `NVP-${product.slug.toUpperCase().slice(0, 8)}`,
+      flavor: product.tagline,
+      price: product.price,
+      quantity: 1,
+      image: product.image,
+      vgRatio: product.vgPg ?? "50/50",
+      resistance: product.resistance ?? "0.8 Ω",
+    });
+    setTimeout(() => setAdded(false), 2000);
+  }
+
+  /* Expert: compact data-table card */
+  if (persona === "expert") {
+    return (
+      <Link href={`/product/${product.slug}`}>
+        <motion.div
+          layout
+          className="group rounded-xl border border-white/[0.07] bg-white/[0.02] hover:border-nova-green/30 hover:bg-nova-green/[0.04] transition-all duration-300 p-4 flex gap-4 items-start cursor-pointer"
+        >
+          <div className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 border border-white/10">
+            <Image src={product.image} alt={product.name} fill className="object-cover" />
+          </div>
+          <div className="flex-1 min-w-0 space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="font-semibold text-white text-sm leading-tight">{product.name}</p>
+                <p className="text-[10px] text-nova-light/35 mt-0.5">{product.tagline}</p>
+              </div>
+              <p className="text-nova-green font-bold text-sm shrink-0">£{product.price.toFixed(2)}</p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {[product.resistance, product.wattage, product.battery, product.vgPg, product.nicotine]
+                .filter(Boolean).map(v => (
+                  <span key={v} className="text-[10px] font-mono border border-white/10 bg-white/[0.03] text-nova-light/50 rounded px-1.5 py-0.5">
+                    {v}
+                  </span>
+                ))}
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1">
+                <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
+                <span className="text-[11px] text-nova-light/40">{product.rating} · {product.reviewCount.toLocaleString()}</span>
+              </div>
+              <button
+                onClick={handleAdd}
+                className={cn(
+                  "text-xs font-semibold rounded-full px-3 py-1 transition-all",
+                  added
+                    ? "bg-nova-green/20 text-nova-green"
+                    : "border border-nova-green/30 text-nova-green hover:bg-nova-green/10"
+                )}
+              >
+                {added ? "Added ✓" : "+ Cart"}
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </Link>
+    );
+  }
+
+  /* Explorer: tall editorial card */
+  if (persona === "explorer") {
+    return (
+      <Link href={`/product/${product.slug}`}>
+        <motion.div layout className="group cursor-pointer">
+          <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4">
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/80 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-nova-violet/[0.12] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            {product.tag && (
+              <div className="absolute top-3 left-3">
+                <Badge className="bg-nova-violet text-white font-semibold text-[10px]">{product.tag}</Badge>
+              </div>
+            )}
+            <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+              <button
+                onClick={handleAdd}
+                className="w-full rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold py-2.5 hover:bg-nova-violet/30 transition-colors"
+              >
+                {added ? "Added to Collection ✓" : "Add to Collection"}
+              </button>
+            </div>
+          </div>
+          <div className="space-y-1 px-1">
+            <div className="flex justify-between items-start">
+              <p className="font-semibold text-white text-sm leading-tight">{product.name}</p>
+              <p className="text-nova-violet font-bold text-sm">£{product.price.toFixed(2)}</p>
+            </div>
+            <p className="text-[11px] text-nova-light/40 italic">{product.tagline}</p>
+            <div className="flex items-center gap-1 pt-0.5">
+              <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
+              <span className="text-[11px] text-nova-light/35">{product.rating}</span>
+            </div>
+          </div>
+        </motion.div>
+      </Link>
+    );
+  }
+
+  /* Saver: deal-focused card with savings badge */
+  const savings = product.originalPrice ? product.originalPrice - product.price : 0;
+  return (
+    <Link href={`/product/${product.slug}`}>
+      <motion.div
+        layout
+        className="group rounded-2xl border border-white/[0.07] bg-white/[0.02] hover:border-nova-coral/30 transition-all duration-300 overflow-hidden cursor-pointer"
+      >
+        <div className="relative aspect-[4/3] overflow-hidden">
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/70 to-transparent" />
+          {product.tag && (
+            <div className="absolute top-3 left-3">
+              <Badge className="bg-nova-coral text-white font-bold text-[10px]">{product.tag}</Badge>
+            </div>
+          )}
+          {savings > 0 && (
+            <div className="absolute top-3 right-3 bg-nova-coral text-white font-black text-xs rounded-lg px-2 py-1">
+              Save £{savings.toFixed(2)}
+            </div>
+          )}
+        </div>
+        <div className="p-4 space-y-3">
+          <div>
+            <p className="font-bold text-white text-sm">{product.name}</p>
+            <div className="flex items-center gap-2 mt-1">
+              <span className="text-lg font-black text-nova-coral">£{product.price.toFixed(2)}</span>
+              {product.originalPrice && (
+                <span className="text-nova-light/30 text-sm line-through">£{product.originalPrice.toFixed(2)}</span>
+              )}
+            </div>
+          </div>
+          <button
+            onClick={handleAdd}
+            className={cn(
+              "w-full rounded-full font-semibold text-xs h-9 border transition-all",
+              added
+                ? "border-nova-coral/50 bg-nova-coral/20 text-nova-coral"
+                : "border-nova-coral/30 text-nova-coral hover:bg-nova-coral/10"
+            )}
+          >
+            {added ? "Added ✓" : "Add to Cart"}
+          </button>
+        </div>
+      </motion.div>
+    </Link>
+  );
+}
+
+export function CategoryPage({ slug }: { slug: string }) {
+  const { persona } = usePersona();
+  const category = slugToCategory[slug];
+  const meta = categoryMeta[slug];
+
+  const [sort, setSort] = useState<SortKey>(personaDefaultSort[persona]);
+  const [sortOpen, setSortOpen] = useState(false);
+
+  const items = sortProducts(
+    products.filter(p => p.category === category),
+    sort
+  );
+
+  const col = accent[persona];
+  const colClass = {
+    expert:   { text: "text-nova-green",  border: "border-nova-green/30",  bg: "bg-nova-green/10"  },
+    explorer: { text: "text-nova-violet", border: "border-nova-violet/30", bg: "bg-nova-violet/10" },
+    saver:    { text: "text-nova-coral",  border: "border-nova-coral/30",  bg: "bg-nova-coral/10"  },
+  }[persona];
+
+  const gridClass = persona === "expert"
+    ? "grid grid-cols-1 gap-3"
+    : persona === "explorer"
+      ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"
+      : "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5";
+
+  return (
+    <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
+
+      {/* ── Header ── */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="flex items-end justify-between gap-4 flex-wrap"
+      >
+        <div>
+          <p className={cn("text-[11px] font-semibold uppercase tracking-[0.3em] mb-2", colClass.text)}>
+            Nova Vapes · {meta.title}
+          </p>
+          <h1 className="text-4xl font-bold text-white">{meta.title}</h1>
+          <p className="text-nova-light/45 mt-2">{meta.description}</p>
+        </div>
+
+        {/* Sort dropdown */}
+        <div className="relative shrink-0">
+          <button
+            onClick={() => setSortOpen(v => !v)}
+            className={cn(
+              "flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-all",
+              colClass.border, colClass.text, "hover:opacity-80"
+            )}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            {sortLabels[sort]}
+            <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", sortOpen && "rotate-180")} />
+          </button>
+          <AnimatePresence>
+            {sortOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                transition={{ duration: 0.15 }}
+                className="absolute right-0 mt-2 w-48 rounded-xl border border-white/[0.08] bg-nova-dark/95 backdrop-blur-md shadow-xl z-20 overflow-hidden"
+              >
+                {(Object.keys(sortLabels) as SortKey[]).map(key => (
+                  <button
+                    key={key}
+                    onClick={() => { setSort(key); setSortOpen(false); }}
+                    className={cn(
+                      "w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-white/[0.05]",
+                      sort === key ? colClass.text + " font-semibold" : "text-nova-light/50"
+                    )}
+                  >
+                    {sortLabels[key]}
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </motion.div>
+
+      {/* ── Count ── */}
+      <p className="text-xs text-nova-light/30">{items.length} products</p>
+
+      {/* ── Grid ── */}
+      <motion.div layout className={gridClass}>
+        <AnimatePresence mode="popLayout">
+          {items.map((p, i) => (
+            <motion.div
+              key={p.slug}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ delay: i * 0.04, duration: 0.4 }}
+            >
+              <ProductCard product={p} persona={persona} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+}

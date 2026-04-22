@@ -1,27 +1,90 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    /* Nova Vapes Brand Tokens — Neon Identity */
+    --nova-green:   74 79% 66%;    /* #CDED62 — Expert / Primary (neon lime) */
+    --nova-forest:  127 54% 13%;   /* #0F3213 — Secondary / deep forest */
+    --nova-coral:   359 100% 67%;  /* #FF575A — Saver / Accent (vivid coral) */
+    --nova-violet:  265 72% 68%;   /* #9B72E8 — Explorer / purple */
+    --nova-dark:    127 53% 3%;    /* #040D05 — Deep dark background */
+    --nova-light:   128 100% 98%;  /* #F7FFF8 — Off-white surface */
+
+    /* Shadcn CSS variable mappings (HSL) — light mode (unused, dark enforced) */
+    --background:       128 100% 98%;
+    --foreground:       127 53% 8%;
+    --card:             0 0% 100%;
+    --card-foreground:  127 53% 8%;
+    --popover:          0 0% 100%;
+    --popover-foreground: 127 53% 8%;
+    --primary:          74 79% 66%;    /* nova-green */
+    --primary-foreground: 127 53% 3%;
+    --secondary:        127 54% 13%;   /* nova-forest */
+    --secondary-foreground: 128 100% 98%;
+    --muted:            127 20% 88%;
+    --muted-foreground: 127 15% 40%;
+    --accent:           359 100% 67%;  /* nova-coral */
+    --accent-foreground: 128 100% 98%;
+    --destructive:      0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border:           74 30% 82%;
+    --input:            74 30% 82%;
+    --ring:             74 79% 66%;
+    --radius:           0.625rem;
+  }
+
+  .dark {
+    --background:       127 53% 3%;    /* #040D05 */
+    --foreground:       128 100% 98%;  /* #F7FFF8 */
+    --card:             127 40% 6%;
+    --card-foreground:  128 100% 98%;
+    --popover:          127 40% 6%;
+    --popover-foreground: 128 100% 98%;
+    --primary:          74 79% 66%;    /* #CDED62 neon green */
+    --primary-foreground: 127 53% 3%;
+    --secondary:        127 54% 13%;   /* #0F3213 forest */
+    --secondary-foreground: 128 100% 98%;
+    --muted:            127 20% 12%;
+    --muted-foreground: 128 30% 60%;
+    --accent:           359 100% 67%;  /* #FF575A coral */
+    --accent-foreground: 128 100% 98%;
+    --destructive:      0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border:           127 20% 16%;
+    --input:            127 20% 16%;
+    --ring:             74 79% 66%;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* typography:
+     font-sans    → Barlow (Google Fonts) — body, paragraphs, labels   letter-spacing: 0
+     font-heading → Sen    (Google Fonts) — h1–h6                       letter-spacing: -0.01em
+  */
+  html, body {
+    @apply font-sans bg-background text-foreground;
+    letter-spacing: 0;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    letter-spacing: -0.01em;
   }
 }

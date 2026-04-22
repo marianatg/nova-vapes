@@ -1,0 +1,10 @@
+deploy_to_vercel:
+  stage: deploy
+  image: node:latest
+  script:
+    - npm install --global vercel
+    - vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+    - vercel build --prod --token=$VERCEL_TOKEN
+    - vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
+  only:
+    - main # Change this to your primary branch name if it's not 'main'

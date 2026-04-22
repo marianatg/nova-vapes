@@ -1,0 +1,135 @@
+{
+  "$meta": {
+    "generator": "Claude Code",
+    "source": "src/app/globals.css",
+    "lastUpdated": "2026-04-22",
+    "description": "Nova Vapes design tokens — synchronized with Figma via Color Extractly. All HEX values are computed from the HSL source-of-truth in globals.css using the W3C sRGB algorithm."
+  },
+
+  "brand": {
+    "mint": {
+      "base":  { "$type": "color", "$value": "#A6C8C5", "hsl": "hsl(173, 23%, 72%)", "$description": "Nova Mint — Expert / Primary" },
+      "soft":  { "$type": "color", "$value": "#F6FAF9", "$description": "Mint 10% on white — hover backgrounds, subtle tinted surfaces" },
+      "dark":  { "$type": "color", "$value": "#7AACA6", "hsl": "hsl(173, 23%, 58%)", "$description": "Mint L×0.8 — active states, pressed borders" }
+    },
+    "amber": {
+      "base":  { "$type": "color", "$value": "#F3A340", "hsl": "hsl(33, 88%, 60%)", "$description": "Nova Amber — Saver / Secondary / CTA" },
+      "soft":  { "$type": "color", "$value": "#FEF6EC", "$description": "Amber 10% on white — warm highlight backgrounds" },
+      "dark":  { "$type": "color", "$value": "#E6850F", "hsl": "hsl(33, 88%, 48%)", "$description": "Amber L×0.8 — CTA hover / pressed state" }
+    },
+    "plum": {
+      "base":  { "$type": "color", "$value": "#7A2B67", "hsl": "hsl(314, 48%, 32%)", "$description": "Nova Plum — Explorer / Accent" },
+      "soft":  { "$type": "color", "$value": "#F2EAF0", "$description": "Plum 10% on white — accent badge fills, chip backgrounds" },
+      "dark":  { "$type": "color", "$value": "#612252", "hsl": "hsl(314, 48%, 26%)", "$description": "Plum L×0.8 — deep accent, focus rings" }
+    },
+    "dark": {
+      "base":  { "$type": "color", "$value": "#060909", "hsl": "hsl(165, 23%, 3%)", "$description": "Nova Dark — deep background / hero overlay" },
+      "soft":  { "$type": "color", "$value": "#E6E6E6", "$description": "Dark 10% on white — disabled fills, skeleton loaders" },
+      "dark":  { "$type": "color", "$value": "#050807", "hsl": "hsl(165, 23%, 2%)", "$description": "Dark L×0.8 — deepest shadow layer" }
+    },
+    "light": {
+      "base":  { "$type": "color", "$value": "#F0F5F2", "hsl": "hsl(146, 21%, 95%)", "$description": "Nova Light — off-white page surface" },
+      "soft":  { "$type": "color", "$value": "#FFFFFF", "$description": "Light at near-white — pure card / popover white" },
+      "dark":  { "$type": "color", "$value": "#B5CFC0", "hsl": "hsl(146, 21%, 76%)", "$description": "Light L×0.8 — subtle dividers, muted section fills" }
+    }
+  },
+
+  "ui": {
+    "light": {
+      "background":     { "$type": "color", "$value": "#F0F5F2", "$description": "Page background — maps to --background" },
+      "foreground":     { "$type": "color", "$value": "#101917", "$description": "Body text — maps to --foreground hsl(165,23%,8%)" },
+      "card-bg":        { "$type": "color", "$value": "#FFFFFF", "$description": "Card / popover surface" },
+      "surface-dark":   { "$type": "color", "$value": "#060909", "$description": "Dark hero panel / full-bleed dark section" },
+      "primary-bg":     { "$type": "color", "$value": "#A6C8C5", "$description": "Primary element fill — Mint" },
+      "primary-border": { "$type": "color", "$value": "#7AACA6", "$description": "Primary border / active ring — Mint Dark" },
+      "accent-bg":      { "$type": "color", "$value": "#7A2B67", "$description": "Accent fill — Plum" },
+      "accent-border":  { "$type": "color", "$value": "#612252", "$description": "Accent border / focus outline — Plum Dark" },
+      "cta-bg":         { "$type": "color", "$value": "#F3A340", "$description": "CTA button fill — Amber" },
+      "cta-hover":      { "$type": "color", "$value": "#E6850F", "$description": "CTA hover / pressed — Amber Dark" },
+      "muted-bg":       { "$type": "color", "$value": "#DCE5E0", "$description": "Muted surface — hsl(146,15%,88%)" },
+      "muted-text":     { "$type": "color", "$value": "#57756E", "$description": "Muted / helper text — hsl(165,15%,40%)" },
+      "border":         { "$type": "color", "$value": "#CAD8D6", "$description": "Default border — hsl(173,15%,82%)" },
+      "input":          { "$type": "color", "$value": "#CAD8D6", "$description": "Input border — hsl(173,15%,82%)" }
+    },
+    "dark": {
+      "background":     { "$type": "color", "$value": "#060909", "$description": "Dark page background" },
+      "foreground":     { "$type": "color", "$value": "#F0F5F2", "$description": "Dark mode body text" },
+      "card-bg":        { "$type": "color", "$value": "#0E1514", "$description": "Dark card surface — hsl(165,20%,7%)" },
+      "surface-dark":   { "$type": "color", "$value": "#060909", "$description": "Deepest dark layer" },
+      "primary-bg":     { "$type": "color", "$value": "#A6C8C5", "$description": "Primary fill — Mint unchanged in dark mode" },
+      "primary-border": { "$type": "color", "$value": "#7AACA6", "$description": "Primary border in dark mode" },
+      "accent-bg":      { "$type": "color", "$value": "#973580", "$description": "Accent fill in dark mode — hsl(314,48%,40%)" },
+      "accent-border":  { "$type": "color", "$value": "#7A2B67", "$description": "Accent border in dark mode" },
+      "cta-bg":         { "$type": "color", "$value": "#F3A340", "$description": "CTA fill — Amber unchanged in dark mode" },
+      "cta-hover":      { "$type": "color", "$value": "#E6850F", "$description": "CTA hover in dark mode" },
+      "muted-bg":       { "$type": "color", "$value": "#1E2926", "$description": "Dark muted surface — hsl(165,15%,14%)" },
+      "muted-text":     { "$type": "color", "$value": "#8FA398", "$description": "Dark muted text — hsl(146,10%,60%)" },
+      "border":         { "$type": "color", "$value": "#273531", "$description": "Dark border — hsl(165,15%,18%)" },
+      "input":          { "$type": "color", "$value": "#273531", "$description": "Dark input border" }
+    }
+  },
+
+  "personas": {
+    "expert": {
+      "$description": "Mint-focused — trusted, knowledgeable, professional. Maps to the Expert customer tier.",
+      "primary":      { "$type": "color", "$value": "#A6C8C5", "$description": "Expert primary — Mint Base" },
+      "primary-soft": { "$type": "color", "$value": "#F6FAF9", "$description": "Expert hover surface — Mint Soft" },
+      "primary-dark": { "$type": "color", "$value": "#7AACA6", "$description": "Expert active / pressed — Mint Dark" },
+      "accent":       { "$type": "color", "$value": "#7A2B67", "$description": "Expert accent — Plum Base" },
+      "accent-soft":  { "$type": "color", "$value": "#F2EAF0", "$description": "Expert accent surface — Plum Soft" },
+      "cta":          { "$type": "color", "$value": "#F3A340", "$description": "Expert CTA — Amber Base" },
+      "cta-hover":    { "$type": "color", "$value": "#E6850F", "$description": "Expert CTA hover — Amber Dark" },
+      "tag-bg":       { "$type": "color", "$value": "#F6FAF9", "$description": "Expert persona chip background" },
+      "tag-text":     { "$type": "color", "$value": "#7AACA6", "$description": "Expert persona chip text" }
+    },
+    "explorer": {
+      "$description": "Plum-focused — adventurous, creative, bold. Maps to the Explorer customer tier.",
+      "primary":      { "$type": "color", "$value": "#7A2B67", "$description": "Explorer primary — Plum Base" },
+      "primary-soft": { "$type": "color", "$value": "#F2EAF0", "$description": "Explorer hover surface — Plum Soft" },
+      "primary-dark": { "$type": "color", "$value": "#612252", "$description": "Explorer active / pressed — Plum Dark" },
+      "accent":       { "$type": "color", "$value": "#A6C8C5", "$description": "Explorer accent — Mint Base" },
+      "accent-soft":  { "$type": "color", "$value": "#F6FAF9", "$description": "Explorer accent surface — Mint Soft" },
+      "cta":          { "$type": "color", "$value": "#F3A340", "$description": "Explorer CTA — Amber Base" },
+      "cta-hover":    { "$type": "color", "$value": "#E6850F", "$description": "Explorer CTA hover — Amber Dark" },
+      "tag-bg":       { "$type": "color", "$value": "#F2EAF0", "$description": "Explorer persona chip background" },
+      "tag-text":     { "$type": "color", "$value": "#612252", "$description": "Explorer persona chip text" }
+    },
+    "saver": {
+      "$description": "Amber-focused — value-driven, practical, approachable. Maps to the Saver customer tier.",
+      "primary":      { "$type": "color", "$value": "#F3A340", "$description": "Saver primary — Amber Base" },
+      "primary-soft": { "$type": "color", "$value": "#FEF6EC", "$description": "Saver hover surface — Amber Soft" },
+      "primary-dark": { "$type": "color", "$value": "#E6850F", "$description": "Saver active / pressed — Amber Dark" },
+      "accent":       { "$type": "color", "$value": "#A6C8C5", "$description": "Saver accent — Mint Base" },
+      "accent-soft":  { "$type": "color", "$value": "#F6FAF9", "$description": "Saver accent surface — Mint Soft" },
+      "cta":          { "$type": "color", "$value": "#7A2B67", "$description": "Saver CTA — Plum Base" },
+      "cta-hover":    { "$type": "color", "$value": "#612252", "$description": "Saver CTA hover — Plum Dark" },
+      "tag-bg":       { "$type": "color", "$value": "#FEF6EC", "$description": "Saver persona chip background" },
+      "tag-text":     { "$type": "color", "$value": "#E6850F", "$description": "Saver persona chip text" }
+    }
+  },
+
+  "typography": {
+    "font-heading": {
+      "$type": "fontFamily",
+      "$value": "Sen",
+      "source": "Google Fonts",
+      "url": "https://fonts.google.com/specimen/Sen",
+      "weights": ["400", "500", "600", "700", "800"],
+      "letterSpacing": "-0.01em",
+      "usage": "h1–h6, display text, section titles",
+      "cssVariable": "--font-sen",
+      "tailwindClass": "font-heading"
+    },
+    "font-sans": {
+      "$type": "fontFamily",
+      "$value": "Barlow",
+      "source": "Google Fonts",
+      "url": "https://fonts.google.com/specimen/Barlow",
+      "weights": ["300", "400", "500", "600", "700"],
+      "letterSpacing": "0",
+      "usage": "Body copy, paragraphs, labels, UI text",
+      "cssVariable": "--font-barlow",
+      "tailwindClass": "font-sans"
+    }
+  }
+}
