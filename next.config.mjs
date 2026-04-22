@@ -1,13 +1,22 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // This is the magic part for you:
+  // Your existing ignore rules
   eslint: {
     ignoreDuringBuilds: true,
   },
-  // Adding this too, just in case TypeScript 
-  // complains about those unused variables:
   typescript: {
     ignoreBuildErrors: true,
+  },
+
+  // ADD THIS BLOCK TO FIX THE IMAGES:
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
+      },
+    ],
   },
 };
 
