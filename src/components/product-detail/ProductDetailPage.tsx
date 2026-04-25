@@ -117,7 +117,7 @@ export default function ProductDetailPage() {
                   <Star key={i} className="w-3.5 h-3.5 fill-nova-coral text-nova-coral" />
                 ))}
               </div>
-              <span className="text-sm text-nova-light/50">4.9 · 2,418 reviews</span>
+              <span className="text-sm text-nova-light">4.9 · 2,418 reviews</span>
             </motion.div>
 
             {/* Stats row */}
@@ -135,7 +135,7 @@ export default function ProductDetailPage() {
               ].map(({ v, l }, i) => (
                 <div key={l} className={cn("space-y-0.5", i > 0 && "border-l border-white/[0.08] pl-5 sm:pl-9")}>
                   <p className="text-xl sm:text-2xl font-semibold text-white">{v}</p>
-                  <p className="text-xs text-nova-light/35 uppercase tracking-[0.2em]">{l}</p>
+                  <p className="text-xs text-nova-light uppercase tracking-[0.2em]">{l}</p>
                 </div>
               ))}
             </motion.div>
@@ -147,10 +147,10 @@ export default function ProductDetailPage() {
               transition={{ delay: 0.42 }}
               className="space-y-3"
             >
-              <p className="text-xs text-nova-light/35 uppercase tracking-[0.25em]">
+              <p className="text-xs text-nova-light uppercase tracking-[0.25em]">
                 Flavour —{" "}
                 <span className="text-nova-green">{selectedFlavor.name}</span>
-                <span className="text-nova-light/25 ml-2">· {selectedFlavor.desc}</span>
+                <span className="text-nova-light ml-2">· {selectedFlavor.desc}</span>
               </p>
               <div className="flex gap-3.5">
                 {flavors.map((f) => (
@@ -187,7 +187,7 @@ export default function ProductDetailPage() {
                   className="px-4 py-3.5 hover:bg-white/[0.06] transition-colors"
                   aria-label="Decrease quantity"
                 >
-                  <Minus className="w-3.5 h-3.5 text-white/50" />
+                  <Minus className="w-3.5 h-3.5 text-nova-light" />
                 </button>
                 <span className="w-9 text-center text-sm font-medium text-white select-none">{quantity}</span>
                 <button
@@ -195,7 +195,7 @@ export default function ProductDetailPage() {
                   className="px-4 py-3.5 hover:bg-white/[0.06] transition-colors"
                   aria-label="Increase quantity"
                 >
-                  <Plus className="w-3.5 h-3.5 text-white/50" />
+                  <Plus className="w-3.5 h-3.5 text-nova-light" />
                 </button>
               </div>
 
@@ -215,7 +215,7 @@ export default function ProductDetailPage() {
                 <Heart
                   className={cn(
                     "w-4 h-4 transition-colors",
-                    wishlisted ? "fill-nova-violet text-nova-violet" : "text-white/45"
+                    wishlisted ? "fill-nova-violet text-nova-violet" : "text-nova-light"
                   )}
                 />
               </button>
@@ -232,7 +232,7 @@ export default function ProductDetailPage() {
                 <Badge
                   key={t}
                   variant="outline"
-                  className="border-white/[0.08] text-nova-light/30 text-xs tracking-wide font-normal py-1"
+                  className="border-white/[0.08] text-nova-light text-xs tracking-wide font-normal py-1"
                 >
                   {t}
                 </Badge>
@@ -294,7 +294,7 @@ export default function ProductDetailPage() {
               className="absolute -right-2 sm:-right-8 top-[20%] rounded-2xl border border-nova-green/[0.15] bg-nova-dark/90 backdrop-blur-md px-4 py-3 text-right"
             >
               <p className="text-nova-green text-xl font-bold leading-none">98.2%</p>
-              <p className="text-nova-light/35 text-xs mt-1 tracking-widest">Efficiency</p>
+              <p className="text-nova-light text-xs mt-1 tracking-widest">Efficiency</p>
             </motion.div>
 
             {/* Floating badge — rating */}
@@ -305,7 +305,7 @@ export default function ProductDetailPage() {
               className="absolute -left-2 sm:-left-8 bottom-[26%] rounded-2xl border border-white/[0.08] bg-nova-dark/90 backdrop-blur-md px-4 py-3"
             >
               <p className="text-white text-xl font-bold leading-none">4.9 ★</p>
-              <p className="text-nova-light/35 text-xs mt-1 tracking-widest">2.4k Reviews</p>
+              <p className="text-nova-light text-xs mt-1 tracking-widest">2.4k Reviews</p>
             </motion.div>
 
             {/* Price pill */}
@@ -327,7 +327,7 @@ export default function ProductDetailPage() {
           transition={{ delay: 1.6 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-xs text-nova-light/20 uppercase tracking-[0.35em]">Scroll</span>
+          <span className="text-xs text-nova-light uppercase tracking-[0.35em]">Scroll</span>
           <motion.div
             animate={{ scaleY: [1, 0.3, 1], opacity: [0.3, 0.8, 0.3] }}
             transition={{ duration: 1.8, repeat: Infinity }}

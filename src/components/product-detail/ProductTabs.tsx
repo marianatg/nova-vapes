@@ -66,7 +66,7 @@ export default function ProductTabs() {
             onClick={() => setActive(tab)}
             className={cn(
               "relative pb-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none",
-              active === tab ? "text-white" : "text-nova-light/35 hover:text-nova-light/65"
+              active === tab ? "text-nova-green" : "text-nova-light"
             )}
           >
             {tab}
@@ -98,7 +98,7 @@ export default function ProductTabs() {
                 Precision meets<br />
                 <em className="not-italic text-nova-green">pleasure</em>.
               </h2>
-              <div className="space-y-4 text-nova-light/55 text-sm leading-relaxed">
+              <div className="space-y-4 text-nova-light text-sm leading-relaxed">
                 <p>
                   The Nova Apex Pro represents our most refined expression of vaping technology.
                   Conceived with the same rigour as high-end audio equipment, every element —
@@ -131,7 +131,7 @@ export default function ProductTabs() {
                   </span>
                   <div>
                     <p className="font-semibold text-white text-sm">{title}</p>
-                    <p className="text-nova-light/40 text-xs mt-1 leading-relaxed">{body}</p>
+                    <p className="text-nova-light text-xs mt-1 leading-relaxed">{body}</p>
                   </div>
                 </motion.div>
               ))}
@@ -151,13 +151,13 @@ export default function ProductTabs() {
               <Table>
                 <TableHeader>
                   <TableRow className="border-white/[0.07] bg-white/[0.025] hover:bg-white/[0.025]">
-                    <TableHead className="text-nova-light/40 text-xs uppercase tracking-wider font-medium w-[38%]">
+                    <TableHead className="text-nova-light text-xs uppercase tracking-wider font-medium w-[38%]">
                       Parameter
                     </TableHead>
-                    <TableHead className="text-nova-light/40 text-xs uppercase tracking-wider font-medium">
+                    <TableHead className="text-nova-light text-xs uppercase tracking-wider font-medium">
                       Value
                     </TableHead>
-                    <TableHead className="text-nova-light/40 text-xs uppercase tracking-wider font-medium text-right">
+                    <TableHead className="text-nova-light text-xs uppercase tracking-wider font-medium text-right">
                       Note
                     </TableHead>
                   </TableRow>
@@ -171,9 +171,9 @@ export default function ProductTabs() {
                         i % 2 !== 0 && "bg-white/[0.015]"
                       )}
                     >
-                      <TableCell className="font-medium text-sm text-nova-light/75">{s.param}</TableCell>
+                      <TableCell className="font-medium text-sm text-nova-light">{s.param}</TableCell>
                       <TableCell className="font-mono text-sm text-nova-green">{s.value}</TableCell>
-                      <TableCell className="text-xs text-nova-light/30 text-right">{s.note}</TableCell>
+                      <TableCell className="text-xs text-nova-light text-right">{s.note}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -184,7 +184,7 @@ export default function ProductTabs() {
                 <Badge
                   key={t}
                   variant="outline"
-                  className="border-nova-green/[0.2] text-nova-green/60 text-xs tracking-wide"
+                  className="border-nova-green/[0.2] text-nova-green text-xs tracking-wide"
                 >
                   {t}
                 </Badge>
@@ -212,7 +212,7 @@ export default function ProductTabs() {
                     <Star key={i} className="w-3 h-3 fill-nova-coral text-nova-coral" />
                   ))}
                 </div>
-                <p className="text-xs text-nova-light/30 mt-1.5">2,418 reviews</p>
+                <p className="text-xs text-nova-light mt-1.5">2,418 reviews</p>
               </div>
 
               <div className="flex-1 space-y-2 max-w-xs pt-1">
@@ -221,7 +221,7 @@ export default function ProductTabs() {
                   { s: 3, pct: 3  }, { s: 2, pct: 0 }, { s: 1, pct: 1 },
                 ].map(({ s, pct }) => (
                   <div key={s} className="flex items-center gap-2.5">
-                    <span className="text-xs text-nova-light/30 w-3 text-right">{s}</span>
+                    <span className="text-xs text-nova-light w-3 text-right">{s}</span>
                     <div className="flex-1 h-0.5 bg-white/[0.06] rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
@@ -230,7 +230,7 @@ export default function ProductTabs() {
                         className="h-full bg-nova-coral rounded-full"
                       />
                     </div>
-                    <span className="text-xs text-nova-light/25 w-8">{pct}%</span>
+                    <span className="text-xs text-nova-light w-8">{pct}%</span>
                   </div>
                 ))}
               </div>
@@ -254,18 +254,18 @@ export default function ProductTabs() {
                         ))}
                       </div>
                       <p className="font-semibold text-white text-sm">{r.name}</p>
-                      <p className="text-xs text-nova-light/30 mt-0.5">{r.date}</p>
+                      <p className="text-xs text-nova-light mt-0.5">{r.date}</p>
                     </div>
                     {r.verified && (
                       <Badge
                         variant="outline"
-                        className="border-nova-green/[0.2] text-nova-green/55 text-xs shrink-0"
+                        className="border-nova-green/[0.2] text-nova-green text-xs shrink-0"
                       >
                         Verified
                       </Badge>
                     )}
                   </div>
-                  <p className="text-nova-light/55 text-sm leading-relaxed">{r.text}</p>
+                  <p className="text-nova-light text-sm leading-relaxed">{r.text}</p>
                 </motion.div>
               ))}
             </div>

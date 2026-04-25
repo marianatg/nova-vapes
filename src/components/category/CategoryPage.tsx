@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { usePersona } from "@/context/PersonaContext";
 import { useCart } from "@/context/CartContext";
-import { products, categoryMeta, type Product, type ProductCategory } from "@/lib/data";
+import { products, flavorCategories, type Product, type ProductCategory } from "@/lib/data";
+import { CategoryHero } from "./CategoryHero";
 import { cn } from "@/lib/utils";
 
 const slugToCategory: Record<string, ProductCategory> = {
@@ -30,16 +31,24 @@ const sortLabels: Record<string, string> = {
 
 /* Per-persona default sort */
 const personaDefaultSort: Record<string, SortKey> = {
-  expert:   "rating",
-  explorer: "default",
-  saver:    "savings",
+  expert:    "rating",
+  explorer:  "default",
+  saver:     "savings",
+  universal: "rating",
 };
 
 /* Persona accent colours */
 const accent: Record<string, string> = {
-  expert:   "nova-green",
-  explorer: "nova-violet",
-  saver:    "nova-coral",
+  expert:    "nova-green",
+  explorer:  "nova-violet",
+  saver:     "nova-coral",
+  universal: "nova-green",
+};
+
+/* Editorial card accent classes for explorer/universal — same layout, own color */
+const editorialCls: Record<string, { overlay: string; badge: string; hoverBtn: string; price: string }> = {
+  explorer:  { overlay: "bg-nova-violet/[0.12]", badge: "bg-nova-violet text-white",      hoverBtn: "hover:bg-nova-violet/30", price: "text-nova-violet" },
+  universal: { overlay: "bg-nova-green/[0.12]",  badge: "bg-nova-green text-nova-dark",   hoverBtn: "hover:bg-nova-green/30",  price: "text-nova-green"  },
 };
 
 function sortProducts(items: Product[], key: SortKey): Product[] {
@@ -90,14 +99,14 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-white text-sm leading-tight">{product.name}</p>
-                <p className="text-xs text-nova-light/35 mt-0.5">{product.tagline}</p>
+                <p className="text-xs text-nova-light mt-0.5">{product.tagline}</p>
               </div>
               <p className="text-nova-green font-bold text-sm shrink-0">£{product.price.toFixed(2)}</p>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[product.resistance, product.wattage, product.battery, product.vgPg, product.nicotine]
                 .filter(Boolean).map(v => (
-                  <span key={v} className="text-xs font-mono border border-white/10 bg-white/[0.03] text-nova-light/50 rounded px-1.5 py-0.5">
+                  <span key={v} className="text-xs font-mono border border-white/10 bg-white/[0.03] text-nova-light rounded px-1.5 py-0.5">
                     {v}
                   </span>
                 ))}
@@ -105,7 +114,7 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
                 <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
-                <span className="text-xs text-nova-light/40">{product.rating} · {product.reviewCount.toLocaleString()}</span>
+                <span className="text-xs text-nova-light">{product.rating} · {product.reviewCount.toLocaleString()}</span>
               </div>
               <button
                 onClick={handleAdd}
@@ -125,8 +134,9 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
     );
   }
 
-  /* Explorer: tall editorial card */
-  if (persona === "explorer") {
+  /* Explorer / Universal: tall editorial card — same layout, persona accent color */
+  if (persona === "explorer" || persona === "universal") {
+    const ec = editorialCls[persona];
     return (
       <Link href={`/product/${product.slug}`}>
         <motion.div layout className="group cursor-pointer">
@@ -138,16 +148,16 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/80 via-transparent to-transparent" />
-            <div className="absolute inset-0 bg-nova-violet/[0.12] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className={cn("absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500", ec.overlay)} />
             {product.tag && (
               <div className="absolute top-3 left-3">
-                <Badge className="bg-nova-violet text-white font-semibold text-xs">{product.tag}</Badge>
+                <Badge className={cn("font-semibold text-xs", ec.badge)}>{product.tag}</Badge>
               </div>
             )}
             <div className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
               <button
                 onClick={handleAdd}
-                className="w-full rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold py-2.5 hover:bg-nova-violet/30 transition-colors"
+                className={cn("w-full rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold py-2.5 transition-colors", ec.hoverBtn)}
               >
                 {added ? "Added to Collection ✓" : "Add to Collection"}
               </button>
@@ -156,12 +166,12 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
           <div className="space-y-1 px-1">
             <div className="flex justify-between items-start">
               <p className="font-semibold text-white text-sm leading-tight">{product.name}</p>
-              <p className="text-nova-violet font-bold text-sm">£{product.price.toFixed(2)}</p>
+              <p className={cn("font-bold text-sm", ec.price)}>£{product.price.toFixed(2)}</p>
             </div>
-            <p className="text-xs text-nova-light/40 italic">{product.tagline}</p>
+            <p className="text-xs text-nova-light italic">{product.tagline}</p>
             <div className="flex items-center gap-1 pt-0.5">
               <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
-              <span className="text-xs text-nova-light/35">{product.rating}</span>
+              <span className="text-xs text-nova-light">{product.rating}</span>
             </div>
           </div>
         </motion.div>
@@ -202,7 +212,7 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
             <div className="flex items-center gap-2 mt-1">
               <span className="text-lg font-black text-nova-coral">£{product.price.toFixed(2)}</span>
               {product.originalPrice && (
-                <span className="text-nova-light/30 text-sm line-through">£{product.originalPrice.toFixed(2)}</span>
+                <span className="text-nova-light text-sm line-through">£{product.originalPrice.toFixed(2)}</span>
               )}
             </div>
           </div>
@@ -226,46 +236,69 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
 export function CategoryPage({ slug }: { slug: string }) {
   const { persona } = usePersona();
   const category = slugToCategory[slug];
-  const meta = categoryMeta[slug];
 
   const [sort, setSort] = useState<SortKey>(personaDefaultSort[persona]);
   const [sortOpen, setSortOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("all");
 
-  const items = sortProducts(
-    products.filter(p => p.category === category),
-    sort
-  );
+  const allInCategory = products.filter(p => p.category === category);
 
-  const col = accent[persona];
+  /* ── Filter logic ── */
+  const filtered = (() => {
+    if (activeFilter === "all") return allInCategory;
+    if (slug === "devices") {
+      return allInCategory.filter(p => p.deviceKind === activeFilter);
+    }
+    return allInCategory.filter(p => flavorCategories[p.slug] === activeFilter);
+  })();
+
+  const items = sortProducts(filtered, sort);
+
+  /* ── Count map for hero ── */
+  const counts: Record<string, number> = { all: allInCategory.length };
+  if (slug === "devices") {
+    counts["pod-device"]    = allInCategory.filter(p => p.deviceKind === "pod-device").length;
+    counts["refill-device"] = allInCategory.filter(p => p.deviceKind === "refill-device").length;
+  } else {
+    counts["tobacco"] = allInCategory.filter(p => flavorCategories[p.slug] === "tobacco").length;
+    counts["menthol"] = allInCategory.filter(p => flavorCategories[p.slug] === "menthol").length;
+    counts["fruity"]  = allInCategory.filter(p => flavorCategories[p.slug] === "fruity").length;
+  }
+
   const colClass = {
-    expert:   { text: "text-nova-green",  border: "border-nova-green/30",  bg: "bg-nova-green/10"  },
-    explorer: { text: "text-nova-violet", border: "border-nova-violet/30", bg: "bg-nova-violet/10" },
-    saver:    { text: "text-nova-coral",  border: "border-nova-coral/30",  bg: "bg-nova-coral/10"  },
-  }[persona];
+    expert:    { text: "text-nova-green",  border: "border-nova-green/30",  bg: "bg-nova-green/10"  },
+    explorer:  { text: "text-nova-violet", border: "border-nova-violet/30", bg: "bg-nova-violet/10" },
+    saver:     { text: "text-nova-coral",  border: "border-nova-coral/30",  bg: "bg-nova-coral/10"  },
+    universal: { text: "text-nova-green",  border: "border-nova-green/30",  bg: "bg-nova-green/10"  },
+  }[persona]!;
 
   const gridClass = persona === "expert"
     ? "grid grid-cols-1 gap-3"
-    : persona === "explorer"
+    : (persona === "explorer" || persona === "universal")
       ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"
       : "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5";
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
+    <div className="space-y-0">
 
-      {/* ── Header ── */}
+      {/* ── Interactive Hero ── */}
+      <CategoryHero
+        slug={slug}
+        activeFilter={activeFilter}
+        onFilterChange={setActiveFilter}
+        counts={counts}
+      />
+
+      <div className="max-w-6xl mx-auto px-6 py-8 space-y-8">
+
+      {/* ── Sort bar ── */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="flex items-end justify-between gap-4 flex-wrap"
+        className="flex items-center justify-between gap-4 flex-wrap"
       >
-        <div>
-          <p className={cn("text-xs font-semibold uppercase tracking-[0.3em] mb-2", colClass.text)}>
-            Nova Vapes · {meta.title}
-          </p>
-          <h1 className="text-4xl font-bold text-white">{meta.title}</h1>
-          <p className="text-nova-light/45 mt-2">{meta.description}</p>
-        </div>
+        <p className="text-xs text-nova-light">{items.length} products</p>
 
         {/* Sort dropdown */}
         <div className="relative shrink-0">
@@ -295,7 +328,7 @@ export function CategoryPage({ slug }: { slug: string }) {
                     onClick={() => { setSort(key); setSortOpen(false); }}
                     className={cn(
                       "w-full text-left px-4 py-2.5 text-sm transition-colors hover:bg-white/[0.05]",
-                      sort === key ? colClass.text + " font-semibold" : "text-nova-light/50"
+                      sort === key ? colClass.text + " font-semibold" : "text-nova-light"
                     )}
                   >
                     {sortLabels[key]}
@@ -306,9 +339,6 @@ export function CategoryPage({ slug }: { slug: string }) {
           </AnimatePresence>
         </div>
       </motion.div>
-
-      {/* ── Count ── */}
-      <p className="text-xs text-nova-light/30">{items.length} products</p>
 
       {/* ── Grid ── */}
       <motion.div layout className={gridClass}>
@@ -327,6 +357,15 @@ export function CategoryPage({ slug }: { slug: string }) {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {items.length === 0 && (
+        <div className="text-center py-20 text-nova-light">
+          <p className="text-lg font-semibold">No products in this category</p>
+          <p className="text-sm mt-1 opacity-60">Try a different filter</p>
+        </div>
+      )}
+
+      </div>
     </div>
   );
 }

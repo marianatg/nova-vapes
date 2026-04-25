@@ -96,7 +96,7 @@ export function SaverPanel() {
           <h2 className="text-3xl font-bold text-white">
             More Nova, <span className="text-secondary">less spend.</span>
           </h2>
-          <p className="text-nova-light/50 text-sm">
+          <p className="text-nova-light text-sm">
             Stock up and save — every bundle ships free, same day.
           </p>
         </div>
@@ -135,7 +135,7 @@ export function SaverPanel() {
                 className="rounded-xl border border-secondary/40 bg-secondary/20 px-5 py-3 text-center"
               >
                 <p className="text-2xl font-black text-secondary">{TIERS[currentTierIdx].pct}%</p>
-                <p className="text-xs text-nova-light/40 uppercase tracking-wider mt-0.5">Discount Active</p>
+                <p className="text-xs text-nova-light uppercase tracking-wider mt-0.5">Discount Active</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -168,7 +168,7 @@ export function SaverPanel() {
                 />
                 <span className={cn(
                   "text-xs text-center transition-colors duration-300",
-                  selectedUnits >= tier.minUnits ? "text-secondary font-semibold" : "text-nova-light/25"
+                  selectedUnits >= tier.minUnits ? "text-secondary font-semibold" : "text-nova-light"
                 )}>
                   {tier.minUnits === 1 ? "1 unit" : `${tier.minUnits} units`}
                   {tier.pct > 0 && (
@@ -189,7 +189,7 @@ export function SaverPanel() {
               exit={{ opacity: 0, height: 0 }}
               className="border-t border-secondary/20 pt-4 flex items-center justify-between"
             >
-              <div className="text-sm text-nova-light/50">
+              <div className="text-sm text-nova-light">
                 <span className="line-through mr-2">£{selectedBundle.original.toFixed(2)}</span>
                 <span className="text-secondary font-semibold">You save £{(selectedBundle.original - selectedBundle.price).toFixed(2)}</span>
               </div>
@@ -230,7 +230,7 @@ export function SaverPanel() {
                 <div className="flex items-end gap-2">
                   <span className="text-3xl font-bold text-white">£{b.price.toFixed(2)}</span>
                   {b.tag && (
-                    <span className="text-sm text-nova-light/30 line-through mb-0.5">
+                    <span className="text-sm text-nova-light line-through mb-0.5">
                       £{b.original.toFixed(2)}
                     </span>
                   )}
@@ -244,7 +244,7 @@ export function SaverPanel() {
               <CardContent className="space-y-4">
                 <ul className="space-y-2">
                   {b.perks.map(perk => (
-                    <li key={perk} className="flex items-center gap-2 text-sm text-nova-light/50">
+                    <li key={perk} className="flex items-center gap-2 text-sm text-nova-light">
                       <span className="w-4 h-4 rounded-full bg-secondary/20 text-secondary flex items-center justify-center text-xs font-bold shrink-0">
                         ✓
                       </span>
@@ -278,7 +278,7 @@ export function SaverPanel() {
           "🔒  Secure checkout",
           "⭐  4.9 / 5 from 2,400+ reviews",
         ].map(item => (
-          <span key={item} className="text-sm text-nova-light/30">{item}</span>
+          <span key={item} className="text-sm text-nova-light">{item}</span>
         ))}
       </div>
     </motion.section>

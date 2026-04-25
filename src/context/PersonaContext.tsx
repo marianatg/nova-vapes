@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, useMemo } from "react";
 
 // Types derived from persona.pdf
-export type PersonaType = "expert" | "explorer" | "saver";
+export type PersonaType = "expert" | "explorer" | "saver" | "universal";
 export type Persona = PersonaType;
 
 export interface PersonaMetadata {
@@ -18,6 +18,20 @@ export interface PersonaMetadata {
 
 // Data mapping from research
 const PERSONA_DATA: Record<PersonaType, PersonaMetadata> = {
+  universal: {
+    type:     "universal",
+    title:    "Precision Explorer",
+    motivation: "Performance with purpose, discovery with precision",
+    driver:   "Does it perform as well as it feels?",
+    evaluationCriteria: [
+      "Flavor intensity & coil precision",
+      "Vapor quality & wicking efficiency",
+      "Visual design & build quality",
+      "Wattage range & sensory feel",
+    ],
+    emotionalTrigger: "I found the setup that performs and inspires",
+    roleOfPlatform:   "Lens for informed discovery",
+  },
   expert: {
     type: "expert",
     title: "Technical Optimizer",
@@ -55,8 +69,14 @@ interface PersonaContextValue {
 
 const PersonaContext = createContext<PersonaContextValue | null>(null);
 
-export function PersonaProvider({ children }: { children: React.ReactNode }) {
-  const [persona, setPersona] = useState<PersonaType>("explorer");
+export function PersonaProvider({
+  children,
+  defaultPersona = "explorer",
+}: {
+  children: React.ReactNode;
+  defaultPersona?: PersonaType;
+}) {
+  const [persona, setPersona] = useState<PersonaType>(defaultPersona);
 
   // useMemo ensures we don't re-render unless the persona actually changes
   const value = useMemo(() => ({

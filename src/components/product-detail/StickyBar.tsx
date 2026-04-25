@@ -36,7 +36,7 @@ export default function StickyBar({
               </div>
               <div className="min-w-0">
                 <p className="font-semibold text-white text-xs leading-none">Nova Apex Pro</p>
-                <p className="text-xs text-nova-light/35 mt-0.5 truncate">{selectedFlavor}</p>
+                <p className="text-xs text-nova-light mt-0.5 truncate">{selectedFlavor}</p>
               </div>
             </div>
 
@@ -55,7 +55,7 @@ export default function StickyBar({
                   className="px-3 py-2.5 hover:bg-white/[0.06] transition-colors"
                   aria-label="Decrease"
                 >
-                  <Minus className="w-3 h-3 text-white/45" />
+                  <Minus className="w-3 h-3 text-nova-light" />
                 </button>
                 <span className="w-7 text-center text-xs font-medium text-white select-none">{quantity}</span>
                 <button
@@ -63,7 +63,7 @@ export default function StickyBar({
                   className="px-3 py-2.5 hover:bg-white/[0.06] transition-colors"
                   aria-label="Increase"
                 >
-                  <Plus className="w-3 h-3 text-white/45" />
+                  <Plus className="w-3 h-3 text-nova-light" />
                 </button>
               </div>
 

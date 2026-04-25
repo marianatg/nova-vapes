@@ -107,7 +107,7 @@ export function ExplorerPanel() {
               a new horizon.
             </span>
           </motion.h2>
-          <motion.p {...fadeIn(0.2)} className="mt-5 text-white/75 text-base leading-relaxed max-w-lg">
+          <motion.p {...fadeIn(0.2)} className="mt-5 text-nova-light text-base leading-relaxed max-w-lg">
             Nova Apex Pro is crafted for those who pursue the extraordinary.
             Botanical extracts, precision engineering, and flavours that transport
             you somewhere new with every draw.
@@ -188,7 +188,7 @@ export function ExplorerPanel() {
                         {flavor.tags.map(tag => (
                           <span
                             key={tag}
-                            className="text-xs border border-white/20 rounded-full px-2.5 py-1 text-white/60 backdrop-blur-sm"
+                            className="text-xs border border-white/20 rounded-full px-2.5 py-1 text-nova-light backdrop-blur-sm"
                           >
                             {tag}
                           </span>
@@ -204,7 +204,7 @@ export function ExplorerPanel() {
                       </div>
 
                       {/* Story */}
-                      <p className="text-white/55 text-sm leading-relaxed">{flavor.story}</p>
+                      <p className="text-nova-light text-sm leading-relaxed">{flavor.story}</p>
 
                       <Button
                         size="sm"
@@ -217,8 +217,8 @@ export function ExplorerPanel() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden sm:flex left-[-16px] border-white/10 bg-nova-dark/80 text-white hover:bg-nova-dark hover:text-white" />
-            <CarouselNext className="hidden sm:flex right-[-16px] border-white/10 bg-nova-dark/80 text-white hover:bg-nova-dark hover:text-white" />
+            <CarouselPrevious className="hidden sm:flex left-[-16px] border-white/10 bg-nova-dark/80 text-white hover:bg-nova-dark hover:text-nova-violet" />
+            <CarouselNext className="hidden sm:flex right-[-16px] border-white/10 bg-nova-dark/80 text-white hover:bg-nova-dark hover:text-nova-violet" />
           </Carousel>
         </motion.div>
 
@@ -241,7 +241,7 @@ export function ExplorerPanel() {
             <motion.div key={title} {...fadeIn(0.6 + i * 0.1)}>
               <div className="w-8 h-0.5 bg-accent mb-4" />
               <h3 className="font-semibold text-lg text-white mb-2">{title}</h3>
-              <p className="text-nova-light/45 text-sm leading-relaxed">{body}</p>
+              <p className="text-nova-light text-sm leading-relaxed">{body}</p>
             </motion.div>
           ))}
         </div>

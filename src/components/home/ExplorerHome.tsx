@@ -64,7 +64,7 @@ export function ExplorerHome() {
               {metadata.emotionalTrigger.toLowerCase()}.
             </span>
           </motion.h1>
-          <motion.p {...fadeIn(0.2)} className="mt-6 text-white/70 text-base leading-relaxed max-w-xl italic">
+          <motion.p {...fadeIn(0.2)} className="mt-6 text-nova-light text-base leading-relaxed max-w-xl italic">
             "{metadata.driver}"
           </motion.p>
           <motion.div {...fadeIn(0.3)} className="mt-8 flex gap-4 flex-wrap">
@@ -111,7 +111,7 @@ export function ExplorerHome() {
                     {c.desc}
                   </p>
                   <h3 className="text-xl font-bold text-white">{c.name}</h3>
-                  <p className="text-white/0 group-hover:text-white/60 text-sm mt-1.5 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                  <p className="text-nova-light opacity-0 group-hover:opacity-100 text-sm mt-1.5 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
                     Explore this profile →
                   </p>
                 </div>
@@ -136,16 +136,16 @@ export function ExplorerHome() {
                   <h3 className="text-3xl font-bold text-white leading-tight">
                     Plum Bergamot
                   </h3>
-                  <p className="text-nova-violet/80 font-medium mt-1">Dark citrus mystique</p>
+                  <p className="text-nova-violet font-medium mt-1">Dark citrus mystique</p>
                 </div>
-                <p className="text-nova-light/55 leading-relaxed">
+                <p className="text-nova-light leading-relaxed">
                   Sun-ripened plum bruised with bergamot oil. Complex, dark, and impossible to
                   put down. This month's obsession, hand-selected by our master blender.
                 </p>
                 <div className="flex gap-2 flex-wrap">
                   {/* We can use research criteria as badges here */}
                   {metadata.evaluationCriteria.slice(0, 4).map(t => (
-                    <span key={t} className="text-xs border border-nova-violet/30 rounded-full px-3 py-1 text-nova-light/60">
+                    <span key={t} className="text-xs border border-nova-violet/30 rounded-full px-3 py-1 text-nova-light">
                       {t}
                     </span>
                   ))}
@@ -161,7 +161,7 @@ export function ExplorerHome() {
         {/* ── Editorial grid ── */}
         <div className="space-y-6">
           <motion.div {...fadeIn(0.25)}>
-            <p className="text-xs font-semibold uppercase tracking-widest text-nova-light/30 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-nova-light mb-2">
               From the Journal
             </p>
             <h2 className="text-3xl font-bold text-white">{metadata.roleOfPlatform}</h2>
@@ -192,7 +192,7 @@ export function ExplorerHome() {
                   <h3 className="font-bold text-white text-lg leading-tight group-hover:text-nova-violet transition-colors">
                     {e.title}
                   </h3>
-                  <p className="text-nova-light/45 text-sm leading-relaxed">{e.body}</p>
+                  <p className="text-nova-light text-sm leading-relaxed">{e.body}</p>
                   <p className="text-nova-violet text-sm font-semibold">Read more →</p>
                 </div>
               </motion.div>

@@ -7,40 +7,40 @@ import { Star, ChevronRight } from "lucide-react";
 
 const related = [
   {
-    id: "nova-lite",
-    name: "Nova Lite",
-    tagline: "Everyday elegance",
-    price: "£29.99",
-    rating: 4.7,
-    tag: "Bestseller" as string | null,
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=500&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "nova-slim",
-    name: "Nova Slim",
-    tagline: "Form meets function",
-    price: "£39.99",
-    rating: 4.8,
-    tag: null,
-    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=500&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "nova-pro-plus",
-    name: "Nova Pro+",
-    tagline: "Beyond the horizon",
-    price: "£64.99",
-    rating: 4.9,
-    tag: "New",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=500&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "nova-essence",
-    name: "Nova Essence",
-    tagline: "The purist choice",
-    price: "£54.99",
+    id: "nova-bar",
+    name: "Nova Bar",
+    tagline: "Slim, draw-activated pod",
+    price: "£24.99",
     rating: 4.6,
+    tag: "Bestseller" as string | null,
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=500&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "nova-cube",
+    name: "Nova Cube",
+    tagline: "Adjustable box-mod pod",
+    price: "£44.99",
+    rating: 4.8,
+    tag: "New",
+    image: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&h=500&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "nova-flow",
+    name: "Nova Flow",
+    tagline: "Top-fill open system",
+    price: "£54.99",
+    rating: 4.7,
     tag: null,
     image: "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=400&h=500&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "nova-apex",
+    name: "Nova Apex",
+    tagline: "Flagship sub-ohm refill",
+    price: "£89.99",
+    rating: 4.9,
+    tag: "Flagship",
+    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=500&auto=format&fit=crop&q=80",
   },
 ];
 
@@ -62,7 +62,7 @@ export default function RelatedProducts() {
           </div>
           <a
             href="#"
-            className="hidden sm:flex items-center gap-1 text-sm text-nova-light/30 hover:text-nova-green transition-colors"
+            className="hidden sm:flex items-center gap-1 text-sm text-nova-light hover:text-nova-green transition-colors"
           >
             View all <ChevronRight className="w-4 h-4" />
           </a>
@@ -112,10 +112,10 @@ export default function RelatedProducts() {
                   <p className="font-semibold text-white text-sm">{p.name}</p>
                   <p className="text-nova-green font-semibold text-sm">{p.price}</p>
                 </div>
-                <p className="text-xs text-nova-light/35">{p.tagline}</p>
+                <p className="text-xs text-nova-light">{p.tagline}</p>
                 <div className="flex items-center gap-1.5 pt-0.5">
                   <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
-                  <span className="text-xs text-nova-light/35">{p.rating}</span>
+                  <span className="text-xs text-nova-light">{p.rating}</span>
                 </div>
               </div>
             </motion.div>

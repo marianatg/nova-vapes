@@ -3,13 +3,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tag, Zap, Package, Truck } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { PHOTOS } from "@/lib/unsplash";
 import { cn } from "@/lib/utils";
-import { usePersona } from "@/context/PersonaContext"; // Added
+import { usePersona } from "@/context/PersonaContext";
 
 /* ── Countdown ── */
 function useCountdown(hours: number) {
@@ -76,6 +77,14 @@ function fadeUp(delay = 0) {
   };
 }
 
+function fadeIn(delay = 0) {
+  return {
+    initial:    { opacity: 0, y: 26 },
+    animate:    { opacity: 1, y: 0  },
+    transition: { delay, duration: 0.6, ease: "easeOut" as const },
+  };
+}
+
 export function SaverHome() {
   const { addItem } = useCart();
   const { metadata } = usePersona(); // Hook initialized
@@ -99,7 +108,81 @@ export function SaverHome() {
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-6 py-10 space-y-14">
+    <div className="w-full">
+
+      {/* ── Full-bleed hero ── */}
+      <div className="relative h-[85vh] min-h-[540px] overflow-hidden">
+        {/* Ken Burns image */}
+        <motion.div
+          className="absolute inset-0"
+          initial={{ scale: 1 }}
+          animate={{ scale: 1.06 }}
+          transition={{ duration: 10, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+        >
+          <Image
+            src={PHOTOS.saver}
+            alt="Nova Vapes savings"
+            fill
+            className="object-cover"
+            priority
+          />
+        </motion.div>
+
+        {/* Gradient overlays */}
+        <div className="absolute inset-0 bg-nova-dark/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-nova-coral/15 via-nova-dark/30 to-nova-dark" />
+
+        {/* Copy — left-aligned, pinned to bottom */}
+        <div className="absolute inset-0 flex flex-col justify-end px-6 sm:px-12 pb-14 max-w-3xl">
+          <motion.p {...fadeIn(0)} className="text-xs font-semibold uppercase tracking-[0.3em] text-nova-coral mb-4">
+            {metadata.title} · Value Picks
+          </motion.p>
+
+          <motion.h1
+            {...fadeIn(0.1)}
+            className="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.0] tracking-[-0.04em]"
+          >
+            Save more.<br />
+            <span className="text-nova-coral">Vape better.</span>
+          </motion.h1>
+
+          <motion.p {...fadeIn(0.2)} className="mt-5 text-nova-light text-base leading-relaxed max-w-xl italic">
+            "{metadata.driver}"
+          </motion.p>
+
+          {/* Savings pill */}
+          <motion.div {...fadeIn(0.25)} className="mt-4">
+            <div className="inline-flex items-center gap-2 rounded-full bg-nova-coral/15 border border-nova-coral/30 px-4 py-1.5">
+              <Tag className="w-3.5 h-3.5 text-nova-coral shrink-0" />
+              <span className="text-nova-coral font-semibold text-sm">Up to 29% off bundles today</span>
+            </div>
+          </motion.div>
+
+          <motion.div {...fadeIn(0.3)} className="mt-7 flex gap-4 flex-wrap">
+            <Link href="/bundles">
+              <Button
+                size="lg"
+                className="bg-nova-coral hover:bg-nova-coral/90 text-white font-bold rounded-full px-8 gap-2"
+              >
+                <Tag className="w-4 h-4" />
+                Shop Deals
+              </Button>
+            </Link>
+            <Link href="/bundles">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-white/30 text-white hover:bg-white/10 rounded-full px-8 backdrop-blur-sm"
+              >
+                View Bundles
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* ── Rest of content ── */}
+      <div className="max-w-6xl mx-auto px-6 py-12 space-y-14">
 
       {/* ── Deal of the Day banner ── */}
       <motion.div
@@ -119,7 +202,7 @@ export function SaverHome() {
                 30% OFF<br />
                 <span className="text-nova-coral">Nova Apex Pro</span>
               </h1>
-              <p className="text-nova-light/50 mt-2 italic">
+              <p className="text-nova-light mt-2 italic">
                 "{metadata.driver}"
               </p>
             </div>
@@ -154,13 +237,13 @@ export function SaverHome() {
                       </motion.span>
                     </AnimatePresence>
                   </div>
-                  {i < 2 && <span className="text-nova-coral/60 font-bold text-xl">:</span>}
+                  {i < 2 && <span className="text-nova-coral font-bold text-xl">:</span>}
                 </div>
               ))}
             </div>
             <div className="flex gap-2 justify-center mt-1.5">
               {["HRS", "MIN", "SEC"].map(l => (
-                <span key={l} className="text-xs text-nova-light/25 uppercase tracking-wider w-14 text-center">{l}</span>
+                <span key={l} className="text-xs text-nova-light uppercase tracking-wider w-14 text-center">{l}</span>
               ))}
             </div>
           </div>
@@ -186,7 +269,7 @@ export function SaverHome() {
               transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
             />
           </div>
-          <p className="text-nova-light/40 text-xs italic">Maximize your {metadata.motivation.toLowerCase()}</p>
+          <p className="text-nova-light text-xs italic">Maximize your {metadata.motivation.toLowerCase()}</p>
         </div>
       </motion.div>
 
@@ -199,7 +282,7 @@ export function SaverHome() {
             </p>
             <h2 className="text-3xl font-bold text-white">{metadata.emotionalTrigger}</h2>
           </div>
-          <span className="text-sm text-nova-light/30">Refreshes daily</span>
+          <span className="text-sm text-nova-light">Refreshes daily</span>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -243,11 +326,11 @@ export function SaverHome() {
                   <p className="font-bold text-white text-sm">{d.name}</p>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-lg font-black text-nova-coral">£{d.sale.toFixed(2)}</span>
-                    <span className="text-nova-light/30 text-sm line-through">£{d.original.toFixed(2)}</span>
+                    <span className="text-nova-light text-sm line-through">£{d.original.toFixed(2)}</span>
                   </div>
                 </div>
                 {/* Dynamic Logic: Show evaluation criteria if it matches bundle/cost */}
-                <div className="text-xs text-nova-light/40 flex flex-col gap-1">
+                <div className="text-xs text-nova-light flex flex-col gap-1">
                     {metadata.evaluationCriteria.slice(0, 2).map(c => (
                         <span key={c}>✓ {c}</span>
                     ))}
@@ -283,9 +366,11 @@ export function SaverHome() {
           "⭐  4.9 / 5 from 2,400+ reviews",
           "📦  Same-day dispatch before 2pm",
         ].map(item => (
-          <span key={item} className="text-sm text-nova-light/30">{item}</span>
+          <span key={item} className="text-sm text-nova-light">{item}</span>
         ))}
       </motion.div>
+
+      </div>{/* end inner content */}
     </div>
   );
 }

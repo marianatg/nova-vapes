@@ -5,9 +5,10 @@ import { usePersona, type Persona } from "@/context/PersonaContext";
 import { cn } from "@/lib/utils";
 
 const personas: { id: Persona; label: string }[] = [
-  { id: "expert",   label: "Expert"   },
-  { id: "explorer", label: "Explorer" },
-  { id: "saver",    label: "Saver"    },
+  { id: "expert",    label: "Expert"    },
+  { id: "explorer",  label: "Explorer"  },
+  { id: "saver",     label: "Saver"     },
+  { id: "universal", label: "Universal" },
 ];
 
 export function PersonaSwitcher({ className }: { className?: string }) {
@@ -29,7 +30,7 @@ export function PersonaSwitcher({ className }: { className?: string }) {
           aria-pressed={persona === id}
           className={cn(
             "relative px-3 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50",
-            persona === id ? "text-nova-dark" : "text-white/70 hover:text-white"
+            persona === id ? "text-nova-dark" : "text-nova-light hover:text-nova-green"
           )}
         >
           {persona === id && (

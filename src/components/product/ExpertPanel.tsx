@@ -12,37 +12,38 @@ import { Button } from "@/components/ui/button";
 import { PHOTOS } from "@/lib/unsplash";
 import { cn } from "@/lib/utils";
 
-/* ── Specs ── */
+/* ── Nova Apex flagship specs (shown in expert panel feature) ── */
 const specs = [
-  { param: "Nicotine Strength",   value: "20 mg/mL",     note: "Salt nicotine"     },
-  { param: "VG / PG Ratio",       value: "70 / 30",      note: "Cloud optimised"   },
-  { param: "Coil Resistance",     value: "0.8 Ω",        note: "Mesh ceramic"      },
-  { param: "Operating Wattage",   value: "12 – 18 W",    note: "Auto-regulated"    },
-  { param: "Puff Count",          value: "≈ 3,500",      note: "± 5 % tolerance"   },
-  { param: "Battery Capacity",    value: "1,100 mAh",    note: "USB-C, 45 min"     },
-  { param: "Juice Capacity",      value: "8.5 mL",       note: "Leak-proof pod"    },
-  { param: "Airflow",             value: "Adjustable",   note: "3-step MTL / DTL"  },
+  { param: "Coil Resistance",     value: "0.3 Ω",        note: "Sub-ohm mesh"      },
+  { param: "Operating Wattage",   value: "20 – 80 W",    note: "Fully adjustable"  },
+  { param: "Battery Capacity",    value: "1,800 mAh",    note: "USB-C, 55 min"     },
+  { param: "Tank Capacity",       value: "5.5 mL",       note: "Top-fill"          },
+  { param: "VG / PG Ratio",       value: "70 / 30",      note: "High-VG optimised" },
+  { param: "Nicotine Range",      value: "0 – 6 mg/mL",  note: "Freebase only"     },
+  { param: "Airflow",             value: "Adjustable",   note: "DTL / restricted"  },
+  { param: "Display",             value: "OLED",         note: "Wattage & puff ctr"},
 ];
 
 /* ── Compatibility matrix ── */
 type Status = "optimal" | "good" | "usable" | "caution" | "warning" | "incompatible";
 
 const matrix: { consumable: string; sku: string; pod: Status; refillable: Status }[] = [
-  { consumable: "Salt Nic 20mg",  sku: "SN-20", pod: "optimal",      refillable: "caution"     },
-  { consumable: "Salt Nic 10mg",  sku: "SN-10", pod: "good",         refillable: "usable"      },
-  { consumable: "Freebase 6mg",   sku: "FB-06", pod: "usable",       refillable: "optimal"     },
-  { consumable: "High-VG 70/30",  sku: "HV-70", pod: "warning",      refillable: "optimal"     },
-  { consumable: "Low-VG 50/50",   sku: "LV-50", pod: "optimal",      refillable: "good"        },
-  { consumable: "MTL E-liquid",   sku: "MT-RL", pod: "good",         refillable: "incompatible"},
+  { consumable: "Salt Nic 20mg",  sku: "SN-20", pod: "optimal",      refillable: "caution"      },
+  { consumable: "Salt Nic 10mg",  sku: "SN-10", pod: "good",         refillable: "usable"       },
+  { consumable: "Freebase 3mg",   sku: "FB-03", pod: "usable",       refillable: "optimal"      },
+  { consumable: "Freebase 6mg",   sku: "FB-06", pod: "usable",       refillable: "optimal"      },
+  { consumable: "High-VG 70/30",  sku: "HV-70", pod: "warning",      refillable: "optimal"      },
+  { consumable: "Low-VG 50/50",   sku: "LV-50", pod: "optimal",      refillable: "good"         },
+  { consumable: "MTL E-liquid",   sku: "MT-RL", pod: "good",         refillable: "incompatible" },
 ];
 
 const statusDef: Record<Status, { label: string; cls: string; bg: string }> = {
   optimal:      { label: "✓ Optimal",  cls: "text-nova-green",          bg: "bg-nova-green/10"   },
-  good:         { label: "✓ Good",     cls: "text-nova-green/65",       bg: "bg-nova-green/5"    },
-  usable:       { label: "○ Usable",   cls: "text-nova-light/40",      bg: ""                  },
+  good:         { label: "✓ Good",     cls: "text-nova-green",       bg: "bg-nova-green/5"    },
+  usable:       { label: "○ Usable",   cls: "text-nova-light",      bg: ""                  },
   caution:      { label: "⚠ Caution", cls: "text-nova-coral",         bg: "bg-nova-coral/10"  },
   warning:      { label: "⚠ High-VG", cls: "text-nova-coral font-bold",bg: "bg-nova-coral/15" },
-  incompatible: { label: "✗ N/A",      cls: "text-nova-light/20",      bg: ""                  },
+  incompatible: { label: "✗ N/A",      cls: "text-nova-light",      bg: ""                  },
 };
 
 const container = {
@@ -82,7 +83,7 @@ export function ExpertPanel() {
           >
             <Image
               src={PHOTOS.product}
-              alt="Nova Apex Pro — technical view"
+              alt="Nova Apex — technical view"
               fill
               className="object-cover"
               priority
@@ -103,7 +104,7 @@ export function ExpertPanel() {
             ].map(({ label, value }) => (
               <div key={label} className="rounded-xl border border-nova-green/20 bg-nova-green/[0.07] p-3">
                 <p className="text-xl font-bold text-nova-green">{value}</p>
-                <p className="text-xs text-nova-light/40 mt-0.5">{label}</p>
+                <p className="text-xs text-nova-light mt-0.5">{label}</p>
               </div>
             ))}
           </div>
@@ -115,10 +116,10 @@ export function ExpertPanel() {
             <p className="text-xs font-semibold uppercase tracking-widest text-nova-green mb-2">
               Technical Specification
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-white">Nova Apex Pro</h2>
-            <p className="mt-3 text-nova-light/55 text-sm leading-relaxed">
-              Engineered for the discerning vaper. Every parameter optimised for consistent
-              flavour delivery, battery longevity, and vapour density without compromise.
+            <h2 className="text-3xl font-bold tracking-tight text-nova-light">Nova Apex</h2>
+            <p className="mt-3 text-nova-light text-sm leading-relaxed">
+              Flagship sub-ohm refill device. Every parameter optimised for consistent
+              flavour delivery, battery longevity, and cloud production without compromise.
             </p>
           </div>
 
@@ -131,9 +132,9 @@ export function ExpertPanel() {
             <Table>
               <TableHeader>
                 <TableRow className="bg-nova-green/[0.06] hover:bg-nova-green/[0.06] border-white/[0.07]">
-                  <TableHead className="font-semibold text-nova-light/60 w-[40%]">Parameter</TableHead>
-                  <TableHead className="font-semibold text-nova-light/60">Value</TableHead>
-                  <TableHead className="font-semibold text-nova-light/60 text-right">Note</TableHead>
+                  <TableHead className="font-semibold text-nova-light w-[40%]">Parameter</TableHead>
+                  <TableHead className="font-semibold text-nova-light">Value</TableHead>
+                  <TableHead className="font-semibold text-nova-light text-right">Note</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -143,9 +144,9 @@ export function ExpertPanel() {
                     variants={row}
                     className="border-b border-white/[0.05] hover:bg-nova-green/[0.04] transition-colors"
                   >
-                    <TableCell className="font-medium text-sm text-nova-light/75">{s.param}</TableCell>
+                    <TableCell className="font-medium text-sm text-nova-light">{s.param}</TableCell>
                     <TableCell className="font-mono text-sm text-nova-green">{s.value}</TableCell>
-                    <TableCell className="text-xs text-nova-light/30 text-right">{s.note}</TableCell>
+                    <TableCell className="text-xs text-nova-light text-right">{s.note}</TableCell>
                   </motion.tr>
                 ))}
               </TableBody>
@@ -154,7 +155,7 @@ export function ExpertPanel() {
 
           <div className="flex gap-3 pt-2">
             <Button className="flex-1 bg-nova-green hover:bg-nova-green/90 text-nova-dark font-semibold rounded-full">
-              Add to Cart — £49.99
+              Add to Cart — £89.99
             </Button>
             <Button variant="outline" className="border-nova-green/30 text-nova-green hover:bg-nova-green/[0.08]">
               Datasheet
@@ -170,8 +171,8 @@ export function ExpertPanel() {
           <p className="text-xs font-semibold uppercase tracking-widest text-nova-green mb-1">
             Compatibility Matrix
           </p>
-          <h3 className="text-xl font-bold text-white">Device × Consumable Selection</h3>
-          <p className="mt-1.5 text-nova-light/45 text-sm">
+          <h3 className="text-xl font-bold text-nova-light">Device × Consumable Selection</h3>
+          <p className="mt-1.5 text-nova-light text-sm">
             Select your device type to see compatible consumables and receive technical alerts.
           </p>
         </div>
@@ -186,7 +187,7 @@ export function ExpertPanel() {
                 "relative px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200",
                 selectedDevice === device
                   ? "text-nova-dark"
-                  : "text-nova-light/40 hover:text-nova-light/70"
+                  : "text-nova-light hover:text-nova-green"
               )}
             >
               {selectedDevice === device && (
@@ -197,7 +198,7 @@ export function ExpertPanel() {
                 />
               )}
               <span className="relative z-10">
-                {device === "pod" ? "Pod System (1.2 Ω)" : "Refillable (0.5 Ω)"}
+                {device === "pod" ? "Pod System (Bar / Cube)" : "Refill System (Flow / Apex)"}
               </span>
             </button>
           ))}
@@ -218,8 +219,8 @@ export function ExpertPanel() {
               {warnings.map(w => {
                 const st = selectedDevice === "pod" ? w.pod : w.refillable;
                 return (
-                  <p key={w.sku} className="text-xs text-nova-light/55 leading-snug">
-                    · <span className="font-mono text-nova-coral/70">{w.sku}</span>{" "}
+                  <p key={w.sku} className="text-xs text-nova-light leading-snug">
+                    · <span className="font-mono text-nova-coral">{w.sku}</span>{" "}
                     {w.consumable} — {st === "warning"
                       ? "High-VG detected: increased coil wear expected on high-resistance pods."
                       : "Use with caution: performance may vary outside optimal parameters."}
@@ -235,23 +236,23 @@ export function ExpertPanel() {
           <Table>
             <TableHeader>
               <TableRow className="border-white/[0.06] bg-white/[0.025] hover:bg-white/[0.025]">
-                <TableHead className="text-nova-light/35 text-xs uppercase tracking-wider font-medium w-[36%]">Consumable</TableHead>
-                <TableHead className="text-nova-light/35 text-xs uppercase tracking-wider font-medium w-[14%]">SKU</TableHead>
+                <TableHead className="text-nova-light text-xs uppercase tracking-wider font-medium w-[36%]">Consumable</TableHead>
+                <TableHead className="text-nova-light text-xs uppercase tracking-wider font-medium w-[14%]">SKU</TableHead>
                 <TableHead
                   className={cn(
                     "text-xs uppercase tracking-wider font-medium transition-colors duration-300",
-                    selectedDevice === "pod" ? "text-nova-green" : "text-nova-light/25"
+                    selectedDevice === "pod" ? "text-nova-green" : "text-nova-light"
                   )}
                 >
-                  Pod (1.2 Ω)
+                  Pod System
                 </TableHead>
                 <TableHead
                   className={cn(
                     "text-xs uppercase tracking-wider font-medium transition-colors duration-300",
-                    selectedDevice === "refillable" ? "text-nova-green" : "text-nova-light/25"
+                    selectedDevice === "refillable" ? "text-nova-green" : "text-nova-light"
                   )}
                 >
-                  Refillable (0.5 Ω)
+                  Refill System
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -265,8 +266,8 @@ export function ExpertPanel() {
                     key={m.sku}
                     className="border-white/[0.04] hover:bg-white/[0.02] transition-colors"
                   >
-                    <TableCell className="font-medium text-sm text-nova-light/75">{m.consumable}</TableCell>
-                    <TableCell className="font-mono text-xs text-nova-light/30">{m.sku}</TableCell>
+                    <TableCell className="font-medium text-sm text-nova-light">{m.consumable}</TableCell>
+                    <TableCell className="font-mono text-xs text-nova-light">{m.sku}</TableCell>
                     <TableCell>
                       <span
                         className={cn(
@@ -296,7 +297,7 @@ export function ExpertPanel() {
           </Table>
         </div>
 
-        <p className="text-xs text-nova-light/20 leading-snug">
+        <p className="text-xs text-nova-light leading-snug">
           * Compatibility ratings are based on coil resistance, VG/PG viscosity, and wicking capacity.
           High-VG liquids (≥70% VG) require coil resistance ≤0.8Ω for optimal performance.
         </p>

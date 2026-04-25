@@ -2,40 +2,39 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { ShoppingBag } from "lucide-react";
 import { usePersona } from "@/context/PersonaContext";
 import { useCart } from "@/context/CartContext";
 import { PersonaSwitcher } from "@/components/PersonaSwitcher";
 import { cn } from "@/lib/utils";
 
+const BASE_LINKS = [
+  { label: "Devices",   href: "/category/devices"  },
+  { label: "Pods",      href: "/category/pods"     },
+  { label: "E-Liquids", href: "/category/eliquids" },
+  { label: "Bundles",   href: "/bundles"           },
+];
+
 const navLinks: Record<string, { label: string; href: string }[]> = {
-  expert: [
-    { label: "Devices",   href: "/category/devices"  },
-    { label: "Pro Tools", href: "/category/pods"     },
-    { label: "Specs",     href: "/product/nova-apex-pro" },
-  ],
-  explorer: [
-    { label: "Discover",  href: "/category/devices"  },
-    { label: "Flavours",  href: "/category/pods"     },
-    { label: "E-Liquids", href: "/category/eliquids" },
-  ],
-  saver: [
-    { label: "Deals",     href: "/category/devices"  },
-    { label: "Bundles",   href: "/category/pods"     },
-    { label: "E-Liquids", href: "/category/eliquids" },
-  ],
+  expert:    BASE_LINKS,
+  explorer:  BASE_LINKS,
+  saver:     BASE_LINKS,
+  universal: BASE_LINKS,
 };
 
 const accentColor: Record<string, string> = {
-  expert:   "hover:text-nova-green",
-  explorer: "hover:text-nova-violet",
-  saver:    "hover:text-nova-coral",
+  expert:    "hover:text-nova-green",
+  explorer:  "hover:text-nova-violet",
+  saver:     "hover:text-nova-coral",
+  universal: "hover:text-nova-green",
 };
 
 const badgeColor: Record<string, string> = {
-  expert:   "bg-nova-green text-nova-dark",
-  explorer: "bg-nova-violet text-white",
-  saver:    "bg-nova-coral text-white",
+  expert:    "bg-nova-green text-nova-dark",
+  explorer:  "bg-nova-violet text-white",
+  saver:     "bg-nova-coral text-white",
+  universal: "bg-nova-green text-nova-dark",
 };
 
 export function Navbar() {
@@ -49,15 +48,19 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/">
           <motion.div
-            className="flex items-center gap-2 shrink-0"
+            className="shrink-0"
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="w-7 h-7 rounded-full bg-nova-green flex items-center justify-center">
-              <span className="text-nova-dark font-black text-xs">N</span>
-            </div>
-            <span className="font-bold tracking-tight text-lg text-white">Nova Vapes</span>
+            <Image
+              src="/nova-vapes.png"
+              alt="Nova Vapes"
+              width={120}
+              height={36}
+              className="h-9 w-auto object-contain"
+              priority
+            />
           </motion.div>
         </Link>
 
@@ -73,7 +76,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
               transition={{ duration: 0.2 }}
-              className="hidden md:flex items-center gap-5 text-sm text-nova-light/40"
+              className="hidden md:flex items-center gap-5 text-sm text-nova-light"
             >
               {navLinks[persona].map(link => (
                 <Link
@@ -92,7 +95,7 @@ export function Navbar() {
             aria-label="Open cart"
             className="relative p-2 rounded-full border border-white/[0.1] hover:border-nova-green/40 hover:bg-nova-green/[0.08] transition-all"
           >
-            <ShoppingBag className="w-4 h-4 text-nova-light/60" />
+            <ShoppingBag className="w-4 h-4 text-nova-light" />
             {totalQty > 0 && (
               <span className={cn(
                 "absolute -top-1.5 -right-1.5 min-w-[1.25rem] h-5 px-1 rounded-full flex items-center justify-center text-xs font-bold select-none",

@@ -58,7 +58,7 @@ function ExpertCart() {
               <AlertTriangle className="w-4 h-4 text-nova-coral shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-semibold text-nova-coral">Compatibility Warning</p>
-                <p className="text-xs text-nova-light/60 mt-0.5 leading-snug">
+                <p className="text-xs text-nova-light mt-0.5 leading-snug">
                   High-VG {item.vgRatio} liquid detected for {item.resistance} Pod.
                   Reduced vapour density and coil longevity expected.
                 </p>
@@ -79,13 +79,13 @@ function ExpertCart() {
                 <Image src={item.image} alt={item.name} fill className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-white leading-tight truncate">{item.name}</p>
-                <p className="text-xs text-nova-green/70 font-mono mt-0.5">{item.sku}</p>
-                <p className="text-xs text-nova-light/35 mt-0.5">{item.flavor}</p>
+                <p className="text-xs font-semibold text-nova-light leading-tight truncate">{item.name}</p>
+                <p className="text-xs text-nova-green font-mono mt-0.5">{item.sku}</p>
+                <p className="text-xs text-nova-light mt-0.5">{item.flavor}</p>
               </div>
               <button
                 onClick={() => removeItem(item.id)}
-                className="text-nova-light/30 hover:text-white transition-colors p-1"
+                className="text-nova-light hover:text-nova-green transition-colors p-1"
                 aria-label="Remove"
               >
                 <X className="w-3 h-3" />
@@ -103,8 +103,8 @@ function ExpertCart() {
                   className={cn(
                     "text-xs font-mono rounded-md px-1.5 py-0.5 border",
                     warn
-                      ? "border-nova-coral/40 text-nova-coral/80 bg-nova-coral/10"
-                      : "border-white/10 text-nova-light/40 bg-white/[0.03]"
+                      ? "border-nova-coral/40 text-nova-coral bg-nova-coral/10"
+                      : "border-white/10 text-nova-light bg-white/[0.03]"
                   )}
                 >
                   {label}
@@ -120,15 +120,15 @@ function ExpertCart() {
                   className="px-2.5 py-1.5 hover:bg-white/[0.06] transition-colors"
                   aria-label="Decrease"
                 >
-                  <Minus className="w-2.5 h-2.5 text-white/50" />
+                  <Minus className="w-2.5 h-2.5 text-nova-light" />
                 </button>
-                <span className="w-6 text-center text-xs font-medium text-white select-none">{item.quantity}</span>
+                <span className="w-6 text-center text-xs font-medium text-nova-light select-none">{item.quantity}</span>
                 <button
                   onClick={() => updateQty(item.id, item.quantity + 1)}
                   className="px-2.5 py-1.5 hover:bg-white/[0.06] transition-colors"
                   aria-label="Increase"
                 >
-                  <Plus className="w-2.5 h-2.5 text-white/50" />
+                  <Plus className="w-2.5 h-2.5 text-nova-light" />
                 </button>
               </div>
               <p className="text-sm font-semibold text-nova-green">£{(item.price * item.quantity).toFixed(2)}</p>
@@ -163,27 +163,27 @@ function ExplorerCart() {
             </div>
             <div className="flex-1 min-w-0 space-y-1.5 pt-0.5">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-semibold text-white leading-tight">{item.name}</p>
+                <p className="text-sm font-semibold text-nova-light leading-tight">{item.name}</p>
                 <button
                   onClick={() => removeItem(item.id)}
-                  className="text-nova-light/25 hover:text-white transition-colors shrink-0"
+                  className="text-nova-light hover:text-nova-violet transition-colors shrink-0"
                   aria-label="Remove"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <p className="text-xs text-accent/80">{item.flavor}</p>
+              <p className="text-xs text-nova-violet">{item.flavor}</p>
               <div className="flex items-center justify-between">
                 <div className="inline-flex items-center rounded-full border border-white/[0.1] overflow-hidden">
                   <button onClick={() => updateQty(item.id, item.quantity - 1)} className="px-2 py-1 hover:bg-white/[0.06] transition-colors">
-                    <Minus className="w-2.5 h-2.5 text-white/40" />
+                    <Minus className="w-2.5 h-2.5 text-nova-light" />
                   </button>
-                  <span className="w-6 text-center text-xs font-medium text-white select-none">{item.quantity}</span>
+                  <span className="w-6 text-center text-xs font-medium text-nova-light select-none">{item.quantity}</span>
                   <button onClick={() => updateQty(item.id, item.quantity + 1)} className="px-2 py-1 hover:bg-white/[0.06] transition-colors">
-                    <Plus className="w-2.5 h-2.5 text-white/40" />
+                    <Plus className="w-2.5 h-2.5 text-nova-light" />
                   </button>
                 </div>
-                <p className="text-sm font-semibold text-white">£{(item.price * item.quantity).toFixed(2)}</p>
+                <p className="text-sm font-semibold text-nova-light">£{(item.price * item.quantity).toFixed(2)}</p>
               </div>
             </div>
           </motion.div>
@@ -195,24 +195,24 @@ function ExplorerCart() {
         {/* Complete the Vibe */}
         <div>
           <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-accent" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+            <Sparkles className="w-3.5 h-3.5 text-nova-violet" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-nova-violet">
               Complete the Vibe
             </p>
           </div>
           <div className="space-y-2.5">
             {VIBE_SUGGESTIONS.map(s => (
-              <div key={s.id} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] p-2.5 group cursor-pointer hover:border-accent/30 transition-colors">
+              <div key={s.id} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] p-2.5 group cursor-pointer hover:border-nova-violet/30 transition-colors">
                 <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0">
                   <Image src={s.image} alt={s.name} fill className="object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-white truncate">{s.name}</p>
-                  <p className="text-xs text-nova-light/35">{s.flavor}</p>
+                  <p className="text-xs font-semibold text-nova-light truncate">{s.name}</p>
+                  <p className="text-xs text-nova-light">{s.flavor}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-xs font-semibold text-accent">{s.price}</p>
-                  <p className="text-xs text-nova-light/30 group-hover:text-accent/60 transition-colors">+ Add</p>
+                  <p className="text-xs font-semibold text-nova-violet">{s.price}</p>
+                  <p className="text-xs text-nova-light group-hover:text-nova-violet transition-colors">+ Add</p>
                 </div>
               </div>
             ))}
@@ -242,27 +242,27 @@ function SaverCart() {
       <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
 
         {/* Savings progress bar */}
-        <div className="rounded-xl border border-secondary/30 bg-secondary/[0.08] p-4 space-y-3">
+        <div className="rounded-xl border border-primary/90 bg-primary/[0.1] p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <Tag className="w-3.5 h-3.5 text-secondary" />
-              <p className="text-xs font-semibold text-secondary">
+              <Tag className="w-3.5 h-3.5 text-primary" />
+              <p className="text-xs font-semibold text-primary">
                 {nextTierQty > 0
                   ? `Add ${nextTierQty} more to save ${(nextTierDiscount * 100).toFixed(0)}%`
                   : `Maximum savings unlocked!`}
               </p>
             </div>
             {discountPct > 0 && (
-              <Badge className="bg-secondary/20 text-secondary border-secondary/30 text-xs font-bold px-2">
+              <Badge className="bg-secondary/20 text-primary border-secondary/30 text-xs font-bold px-2">
                 -{(discountPct * 100).toFixed(0)}% active
               </Badge>
             )}
           </div>
 
           {/* Track */}
-          <div className="relative h-2 bg-white/10 rounded-full overflow-hidden">
+          <div className="relative h-2 bg-dark rounded-full overflow-hidden">
             <motion.div
-              className="absolute inset-y-0 left-0 bg-gradient-to-r from-secondary/80 to-secondary rounded-full"
+              className="absolute inset-y-0 left-0 bg-gradient-to-r from-primary/100 to-primary rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.7, ease: "easeOut" }}
@@ -270,10 +270,10 @@ function SaverCart() {
           </div>
 
           {/* Tier markers */}
-          <div className="flex justify-between text-xs text-nova-light/30">
-            <span className={cn(totalQty >= 1 && "text-secondary font-semibold")}>1 item</span>
-            <span className={cn(totalQty >= 2 && "text-secondary font-semibold")}>2 · 10% off</span>
-            <span className={cn(totalQty >= 3 && "text-secondary font-semibold")}>3 · 15% off</span>
+          <div className="flex justify-between text-xs text-nova-light">
+            <span className={cn(totalQty >= 1 && "text-primary font-semibold")}>1 item</span>
+            <span className={cn(totalQty >= 2 && "text-primary font-semibold")}>2 · 10% off</span>
+            <span className={cn(totalQty >= 3 && "text-primary font-semibold")}>3 · 15% off</span>
           </div>
         </div>
 
@@ -288,19 +288,19 @@ function SaverCart() {
               <Image src={item.image} alt={item.name} fill className="object-cover" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{item.name}</p>
-              <p className="text-xs text-nova-light/40">{item.flavor}</p>
+              <p className="text-xs font-semibold text-nova-light truncate">{item.name}</p>
+              <p className="text-xs text-nova-light">{item.flavor}</p>
             </div>
             <div className="inline-flex items-center rounded-full border border-white/[0.1] overflow-hidden">
               <button onClick={() => updateQty(item.id, item.quantity - 1)} className="px-2 py-1.5 hover:bg-white/[0.06] transition-colors">
-                <Minus className="w-2.5 h-2.5 text-white/40" />
+                <Minus className="w-2.5 h-2.5 text-nova-light" />
               </button>
-              <span className="w-6 text-center text-xs font-medium text-white select-none">{item.quantity}</span>
+              <span className="w-6 text-center text-xs font-medium text-nova-light select-none">{item.quantity}</span>
               <button onClick={() => updateQty(item.id, item.quantity + 1)} className="px-2 py-1.5 hover:bg-white/[0.06] transition-colors">
-                <Plus className="w-2.5 h-2.5 text-white/40" />
+                <Plus className="w-2.5 h-2.5 text-nova-light" />
               </button>
             </div>
-            <button onClick={() => removeItem(item.id)} className="text-nova-light/25 hover:text-white transition-colors p-1">
+            <button onClick={() => removeItem(item.id)} className="text-nova-light hover:text-nova-coral transition-colors p-1">
               <X className="w-3.5 h-3.5" />
             </button>
           </motion.div>
@@ -313,11 +313,11 @@ function SaverCart() {
             animate={{ opacity: 1, y: 0 }}
             className="rounded-xl border border-secondary/20 bg-secondary/[0.06] px-4 py-3 space-y-2"
           >
-            <div className="flex justify-between text-xs text-nova-light/50">
+            <div className="flex justify-between text-xs text-nova-light">
               <span>Subtotal</span>
               <span>£{subtotal.toFixed(2)}</span>
             </div>
-            <div className="flex justify-between text-xs text-secondary font-semibold">
+            <div className="flex justify-between text-xs text-primary font-semibold">
               <span>Bundle Discount ({(discountPct * 100).toFixed(0)}%)</span>
               <span>-£{savingsAmount.toFixed(2)}</span>
             </div>
@@ -343,14 +343,14 @@ function CartFooter({
   return (
     <div className="border-t border-white/[0.07] px-5 py-4 space-y-3 bg-nova-dark/80 backdrop-blur-sm">
       <div className="flex justify-between items-baseline">
-        <span className="text-xs text-nova-light/40">Total</span>
+        <span className="text-xs text-nova-light">Total</span>
         <div className="text-right">
           {savingsAmount > 0 && (
-            <p className="text-xs text-nova-light/30 line-through leading-none mb-0.5">
+            <p className="text-xs text-nova-light line-through leading-none mb-0.5">
               £{subtotal.toFixed(2)}
             </p>
           )}
-          <p className="text-lg font-bold text-white">£{total.toFixed(2)}</p>
+          <p className="text-lg font-bold text-nova-light">£{total.toFixed(2)}</p>
         </div>
       </div>
       <Link href="/checkout" onClick={() => {}}>
@@ -359,7 +359,7 @@ function CartFooter({
           Proceed to Checkout
         </Button>
       </Link>
-      <p className="text-center text-xs text-nova-light/20">Free shipping · 30-day returns · Secure checkout</p>
+      <p className="text-center text-xs text-nova-light">Free shipping · 30-day returns · Secure checkout</p>
     </div>
   );
 }
@@ -370,9 +370,10 @@ export function MiniCart() {
   const { persona } = usePersona();
 
   const personaLabel = {
-    expert: "Technical Cart",
-    explorer: "Your Collection",
-    saver: "Your Savings",
+    expert:    "Technical Cart",
+    explorer:  "Your Collection",
+    saver:     "Your Savings",
+    universal: "Your Setup",
   }[persona];
 
   return (
@@ -402,23 +403,23 @@ export function MiniCart() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.07]">
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="w-4 h-4 text-nova-green" />
-                <span className="font-semibold text-white text-sm">{personaLabel}</span>
+                <span className="font-semibold text-nova-light text-sm">{personaLabel}</span>
                 <span className="rounded-full bg-nova-green/20 text-nova-green text-xs font-bold px-2 py-0.5">
                   {totalQty}
                 </span>
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="rounded-full p-2 hover:bg-white/[0.06] text-nova-light/40 hover:text-white transition-colors"
+                className="rounded-full p-2 hover:bg-white/[0.06] text-nova-light hover:text-nova-green transition-colors"
                 aria-label="Close cart"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Persona body */}
+            {/* Persona body — universal maps to ExpertCart (technical precision) */}
             <div className="flex-1 overflow-hidden">
-              {persona === "expert"   && <ExpertCart />}
+              {(persona === "expert" || persona === "universal") && <ExpertCart />}
               {persona === "explorer" && <ExplorerCart />}
               {persona === "saver"    && <SaverCart />}
             </div>
