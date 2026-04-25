@@ -33,11 +33,11 @@ export function UniversalHomePage() {
       {/* 2. Offer Strip — high-contrast promo bar immediately below hero */}
       <OfferStrip />
 
-      {/* 3. Tech-Trust Strip — Expert lab metrics + compliance columns */}
-      <TechTrustStrip />
-
-      {/* 4. Persona Discovery — 3-column funnel grid, sets persona on click */}
+      {/* 3. Persona Discovery — 3-column funnel grid, sets persona on click */}
       <PersonaDiscovery />
+
+      {/* 4. Tech-Trust Strip — Expert lab metrics + compliance columns */}
+      <TechTrustStrip />
 
       {/* 5. Maximizer Grid — Saver product logic + floating card motion */}
       <MaximizerGrid />

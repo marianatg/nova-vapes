@@ -1,14 +1,19 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { BarChart2 } from "lucide-react";
 import { PHOTOS } from "@/lib/unsplash";
 import { usePersona } from "@/context/PersonaContext";
 import { useCart } from "@/context/CartContext";
-import { products, personaFeatured } from "@/lib/data";
+import { products, personaFeatured, type Product } from "@/lib/data";
+import { CompareBar } from "@/components/compare/CompareBar";
+import { CompareModal } from "@/components/compare/CompareModal";
+import { cn } from "@/lib/utils";
 
 const metrics = [
   { value: "98.2%",    label: "Coil Efficiency"   },
@@ -33,8 +38,37 @@ export function ExpertHome() {
     .map(slug => products.find(p => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => p !== undefined);
 
+  const [compareIds, setCompareIds]   = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
+
+  const selectedDevices = compareIds
+    .map(id => devices.find(d => d.slug === id))
+    .filter((d): d is Product => d !== undefined);
+
+  function toggleCompare(slug: string) {
+    setCompareIds(prev =>
+      prev.includes(slug)
+        ? prev.filter(id => id !== slug)
+        : prev.length < 3 ? [...prev, slug] : prev
+    );
+  }
+
+  function handleAddToCart(d: Product) {
+    addItem({
+      id:         d.slug,
+      name:       d.name,
+      sku:        `NVP-${d.slug.toUpperCase().slice(0, 8)}`,
+      flavor:     d.tagline,
+      price:      d.price,
+      quantity:   1,
+      image:      d.image,
+      vgRatio:    "N/A",
+      resistance: d.resistance ?? "N/A",
+    });
+  }
+
   return (
-    <div className="w-full max-w-6xl mx-auto px-6 py-12 space-y-20">
+    <div className={cn("w-full max-w-6xl mx-auto px-6 py-12 space-y-20", compareIds.length > 0 && "pb-28")}>
 
       {/* ── Hero ── */}
       <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -143,33 +177,35 @@ export function ExpertHome() {
                         </div>
                       ))}
                     </div>
-                    {isHighlight ? (
+                    <div className="flex gap-2">
                       <Button
-                        onClick={() => addItem({
-                          id:         d.slug,
-                          name:       d.name,
-                          sku:        `NVP-${d.slug.toUpperCase().slice(0, 8)}`,
-                          flavor:     d.tagline,
-                          price:      d.price,
-                          quantity:   1,
-                          image:      d.image,
-                          vgRatio:    "N/A",
-                          resistance: d.resistance ?? "N/A",
-                        })}
-                        className="w-full rounded-full font-semibold text-sm bg-nova-green hover:bg-nova-green/90 text-nova-dark"
+                        onClick={() => handleAddToCart(d)}
+                        className={cn(
+                          "flex-1 rounded-full font-semibold text-sm",
+                          isHighlight
+                            ? "bg-nova-green hover:bg-nova-green/90 text-nova-dark"
+                            : "bg-nova-green/10 hover:bg-nova-green/20 text-nova-green border border-nova-green/25"
+                        )}
                       >
                         Add to Cart
                       </Button>
-                    ) : (
-                      <Link href={`/product/${d.slug}`}>
-                        <Button
-                          variant="outline"
-                          className="w-full rounded-full font-semibold text-sm border border-white/10 bg-transparent hover:bg-white/[0.05] text-white"
-                        >
-                          Learn More
-                        </Button>
-                      </Link>
-                    )}
+                      <Button
+                        onClick={() => toggleCompare(d.slug)}
+                        variant="outline"
+                        className={cn(
+                          "rounded-full text-xs font-semibold px-3 shrink-0 border gap-1 transition-colors",
+                          compareIds.includes(d.slug)
+                            ? "border-nova-green bg-nova-green/15 text-nova-green"
+                            : "border-white/10 text-white/50 hover:text-white hover:border-white/20",
+                          !compareIds.includes(d.slug) && compareIds.length >= 3 && "opacity-30 cursor-not-allowed"
+                        )}
+                        disabled={!compareIds.includes(d.slug) && compareIds.length >= 3}
+                        title={compareIds.length >= 3 && !compareIds.includes(d.slug) ? "Max 3 devices" : "Compare"}
+                      >
+                        <BarChart2 className="w-3 h-3" />
+                        {compareIds.includes(d.slug) ? "Added" : "vs"}
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -187,6 +223,22 @@ export function ExpertHome() {
           <span key={t} className="text-xs text-nova-light font-medium">{t}</span>
         ))}
       </motion.div>
+
+      {/* ── Compare bar (fixed bottom) ── */}
+      <CompareBar
+        selected={selectedDevices}
+        onRemove={slug => setCompareIds(prev => prev.filter(id => id !== slug))}
+        onClear={() => setCompareIds([])}
+        onCompare={() => setCompareOpen(true)}
+      />
+
+      {/* ── Compare modal ── */}
+      <CompareModal
+        devices={selectedDevices}
+        open={compareOpen}
+        onClose={() => setCompareOpen(false)}
+        onAddToCart={handleAddToCart}
+      />
     </div>
   );
 }

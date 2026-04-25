@@ -5,12 +5,12 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { PHOTOS } from "@/lib/unsplash";
 import { usePersona } from "@/context/PersonaContext";
-import { Badge } from "@/components/ui/badge";
+import { FlavorMatrix } from "@/components/explore/FlavorMatrix";
 
 const categories = [
-  { name: "Cool & Grounding",  desc: "Mint · Cedar · Eucalyptus",  color: "#1a3a35", accent: "#A6C8C5", img: PHOTOS.explorer[0] },
-  { name: "Dark & Intoxicating", desc: "Plum · Bergamot · Oud",    color: "#2a1030", accent: "#9B72E8", img: PHOTOS.explorer[1] },
-  { name: "Warm & Vibrant",     desc: "Citrus · Amber · Spice",      color: "#2a1200", accent: "#F3A340", img: PHOTOS.explorer[2] },
+  { name: "Ice & Mint",         desc: "Arctic Blast · Polar Mint · Spearmint", color: "#0a1e1c", accent: "#5abfb0", img: "/menthol.jpg" },
+  { name: "Fruits & Tropics",   desc: "Mango · Strawberry · Peach · Berry",    color: "#1a0a10", accent: "#FF7B7D", img: "/fruits.jpg" },
+  { name: "Tobacco Heritage",   desc: "Virginia Gold · Dark Reserve · Cuban",  color: "#1a0e00", accent: "#c4934a", img: "/tobacco.jpg" },
 ];
 
 const editorial = [
@@ -45,7 +45,7 @@ export function ExplorerHome() {
       {/* ── Full-bleed hero ── */}
       <div className="relative h-[85vh] min-h-[520px] overflow-hidden">
         <Image
-          src={PHOTOS.explorer[0]}
+          src="/explorer-hero.jpg"
           alt="Nova Vapes lifestyle"
           fill
           className="object-cover"
@@ -119,6 +119,11 @@ export function ExplorerHome() {
             ))}
           </div>
         </div>
+
+        {/* ── Flavour Matrix ── */}
+        <motion.div {...fadeIn(0.2)}>
+          <FlavorMatrix />
+        </motion.div>
 
         {/* ── Flavour of the month spotlight ── */}
         <motion.div {...fadeIn(0.2)}>

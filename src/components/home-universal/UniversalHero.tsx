@@ -34,7 +34,7 @@ export function UniversalHero() {
         className="absolute inset-0"
       >
         <Image
-          src={PHOTOS.explorer[0]}
+          src="/explorer-hero.jpg"
           alt="Nova Vapes — engineered for sensation"
           fill
           className="object-cover object-center"
@@ -70,7 +70,7 @@ export function UniversalHero() {
 
         <motion.h1
           {...fadeUp(0.15)}
-          className="text-5xl sm:text-7xl font-black tracking-[-0.04em] text-white leading-[1.0] mb-4 max-w-4xl"
+          className="text-5xl sm:text-7xl font-bold tracking-[-0.04em] text-white leading-[1.0] mb-4 max-w-4xl"
         >
           Precision.{" "}
           <span className="bg-gradient-to-r from-nova-green via-white to-nova-violet bg-clip-text text-transparent">
@@ -92,7 +92,7 @@ export function UniversalHero() {
         >
           <Link href="/category/devices">
             <Button
-              className="bg-nova-green hover:bg-nova-green/90 text-nova-dark font-black rounded-full px-10 py-4 h-auto text-base"
+              className="bg-nova-green hover:bg-nova-green/90 text-nova-dark font-bold rounded-full px-10 py-4 h-auto text-base"
             >
               Shop Devices
             </Button>

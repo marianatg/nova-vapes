@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { usePersona } from "@/context/PersonaContext";
 import { useCart } from "@/context/CartContext";
-import { products, flavorCategories, type Product, type ProductCategory } from "@/lib/data";
+import { products, flavorCategories, type Product, type ProductCategory, type FlavorCategory } from "@/lib/data";
 import { CategoryHero } from "./CategoryHero";
 import { cn } from "@/lib/utils";
 
@@ -62,6 +62,32 @@ function sortProducts(items: Product[], key: SortKey): Product[] {
   return copy;
 }
 
+const FLAVOR_CAT_STYLE: Record<FlavorCategory, string> = {
+  menthol: "bg-[#5abfb0]/15 text-[#5abfb0] border-[#5abfb0]/25",
+  fruity:  "bg-[#FF7B7D]/15 text-[#FF7B7D] border-[#FF7B7D]/25",
+  tobacco: "bg-[#c4934a]/15 text-[#c4934a] border-[#c4934a]/25",
+};
+
+function FlavorTags({ product }: { product: Product }) {
+  const cat = flavorCategories[product.slug] as FlavorCategory | undefined;
+  const profile = product.flavorProfile;
+  if (!cat && !profile?.length) return null;
+  return (
+    <div className="flex flex-wrap gap-1">
+      {cat && (
+        <span className={cn("text-[10px] font-semibold uppercase tracking-wide border rounded px-1.5 py-0.5", FLAVOR_CAT_STYLE[cat])}>
+          {cat}
+        </span>
+      )}
+      {profile?.map(note => (
+        <span key={note} className="text-[10px] text-white/45 border border-white/10 bg-white/[0.04] rounded px-1.5 py-0.5">
+          {note}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function ProductCard({ product, persona }: { product: Product; persona: string }) {
   const { addItem } = useCart();
   const [added, setAdded] = useState(false);
@@ -111,6 +137,7 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
                   </span>
                 ))}
             </div>
+            {product.category !== "device" && <FlavorTags product={product} />}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
                 <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
@@ -163,12 +190,13 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
               </button>
             </div>
           </div>
-          <div className="space-y-1 px-1">
+          <div className="space-y-1.5 px-1">
             <div className="flex justify-between items-start">
               <p className="font-semibold text-white text-sm leading-tight">{product.name}</p>
               <p className={cn("font-bold text-sm", ec.price)}>£{product.price.toFixed(2)}</p>
             </div>
             <p className="text-xs text-nova-light italic">{product.tagline}</p>
+            {product.category !== "device" && <FlavorTags product={product} />}
             <div className="flex items-center gap-1 pt-0.5">
               <Star className="w-3 h-3 fill-nova-coral text-nova-coral" />
               <span className="text-xs text-nova-light">{product.rating}</span>
@@ -216,6 +244,7 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
               )}
             </div>
           </div>
+          {product.category !== "device" && <FlavorTags product={product} />}
           <button
             onClick={handleAdd}
             className={cn(

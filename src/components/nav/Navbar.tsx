@@ -54,7 +54,7 @@ export function Navbar() {
             transition={{ duration: 0.5 }}
           >
             <Image
-              src="/nova-vapes.png"
+              src="/nova-logo.png"
               alt="Nova Vapes"
               width={120}
               height={36}

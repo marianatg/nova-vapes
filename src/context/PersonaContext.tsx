@@ -71,7 +71,7 @@ const PersonaContext = createContext<PersonaContextValue | null>(null);
 
 export function PersonaProvider({
   children,
-  defaultPersona = "explorer",
+  defaultPersona = "universal",
 }: {
   children: React.ReactNode;
   defaultPersona?: PersonaType;

@@ -27,6 +27,8 @@ export interface Product {
   /* compatibility */
   compatibleWith?: string[];
   consumableType?: "pod" | "eliquid";
+  /* flavour */
+  flavorProfile?: string[];
 }
 
 export const products: Product[] = [
@@ -120,6 +122,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Virginia Leaf", "Honeyed", "Light"],
   },
   {
     slug:         "dark-reserve-pod",
@@ -135,6 +138,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Dark Tobacco", "Rich", "Full Body"],
   },
   {
     slug:         "cuban-blend-pod",
@@ -149,6 +153,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Cuban Leaf", "Earthy", "Smooth"],
   },
 
   /* ── Pods — Menthol ───────────────────────────────────────── */
@@ -166,6 +171,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Menthol", "Ice", "Intense"],
   },
   {
     slug:         "polar-mint-pod",
@@ -180,6 +186,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Spearmint", "Cool", "Refreshing"],
   },
   {
     slug:         "icy-watermelon-pod",
@@ -194,6 +201,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Watermelon", "Ice", "Sweet"],
   },
 
   /* ── Pods — Fruity ────────────────────────────────────────── */
@@ -211,6 +219,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Mango", "Tropical", "Sweet"],
   },
   {
     slug:         "strawberry-fields-pod",
@@ -225,6 +234,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Strawberry", "Fresh", "Berry"],
   },
   {
     slug:         "peach-frost-pod",
@@ -239,6 +249,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Peach", "Stone Fruit", "Cool"],
   },
   {
     slug:         "blackcurrant-rush-pod",
@@ -253,6 +264,7 @@ export const products: Product[] = [
     vgPg:         "50/50",
     capacity:     "2 mL",
     compatibleWith: ["nova-bar", "nova-cube"],
+    flavorProfile: ["Blackcurrant", "Dark Berry", "Bold"],
   },
 
   /* ── E-Liquids — Tobacco ──────────────────────────────────── */
@@ -271,6 +283,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Dark Tobacco", "Walnut", "Complex"],
   },
   {
     slug:         "virginia-blend-eliquid",
@@ -285,6 +298,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Virginia Leaf", "Light", "Smooth"],
   },
 
   /* ── E-Liquids — Menthol ──────────────────────────────────── */
@@ -301,6 +315,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Menthol", "Ice", "Pure"],
   },
   {
     slug:         "spearmint-breeze-eliquid",
@@ -317,6 +332,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Spearmint", "Herbal", "Soft"],
   },
 
   /* ── E-Liquids — Fruity ───────────────────────────────────── */
@@ -334,6 +350,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Mango", "Passion Fruit", "Tropical"],
   },
   {
     slug:         "strawberry-lemon-eliquid",
@@ -348,6 +365,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Strawberry", "Lemon", "Citrus"],
   },
   {
     slug:         "blueberry-ice-eliquid",
@@ -362,6 +380,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Blueberry", "Ice", "Berry"],
   },
   {
     slug:         "peach-raspberry-eliquid",
@@ -376,6 +395,7 @@ export const products: Product[] = [
     vgPg:         "70/30",
     capacity:     "10 mL",
     compatibleWith: ["nova-flow", "nova-apex"],
+    flavorProfile: ["Peach", "Raspberry", "Stone Fruit"],
   },
 ];
 

@@ -36,6 +36,7 @@ const deals = [
     tag: "Deal of the Day",
     img: PHOTOS.product,
     hot: true,
+    costPerUse: "< £0.01 / puff · 3,500 puff coil rating",
   },
   {
     id: "deal-duo",
@@ -46,6 +47,7 @@ const deals = [
     tag: "Save 15%",
     img: PHOTOS.explorer[0],
     hot: false,
+    costPerUse: "£0.03 / puff · lasts ~10 days",
   },
   {
     id: "deal-squad",
@@ -56,6 +58,7 @@ const deals = [
     tag: "Save 27%",
     img: PHOTOS.explorer[1],
     hot: false,
+    costPerUse: "£0.02 / puff · lasts ~20 days",
   },
   {
     id: "deal-cedar",
@@ -66,6 +69,7 @@ const deals = [
     tag: "Pod Pack",
     img: PHOTOS.explorer[2],
     hot: false,
+    costPerUse: "£0.02 / puff · lasts ~15 days",
   },
 ];
 
@@ -140,7 +144,7 @@ export function SaverHome() {
 
           <motion.h1
             {...fadeIn(0.1)}
-            className="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.0] tracking-[-0.04em]"
+            className="text-5xl sm:text-6xl md:text-7xl font-bold text-white leading-[1.0] tracking-[-0.04em]"
           >
             Save more.<br />
             <span className="text-nova-coral">Vape better.</span>
@@ -231,7 +235,7 @@ export function SaverHome() {
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: 12, opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="text-2xl font-black text-nova-coral tabular-nums block"
+                        className="text-2xl font-bold text-nova-coral tabular-nums block"
                       >
                         {unit}
                       </motion.span>
@@ -316,7 +320,7 @@ export function SaverHome() {
                   </Badge>
                 </div>
                 <div className="absolute bottom-3 right-3">
-                  <div className="rounded-lg bg-nova-coral text-white font-black text-sm px-2.5 py-1">
+                  <div className="rounded-lg bg-nova-coral text-white font-bold text-sm px-2.5 py-1">
                     -{d.save}%
                   </div>
                 </div>
@@ -325,9 +329,13 @@ export function SaverHome() {
                 <div>
                   <p className="font-bold text-white text-sm">{d.name}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-lg font-black text-nova-coral">£{d.sale.toFixed(2)}</span>
+                    <span className="text-lg font-bold text-nova-coral">£{d.sale.toFixed(2)}</span>
                     <span className="text-nova-light text-sm line-through">£{d.original.toFixed(2)}</span>
                   </div>
+                  <p className="flex items-center gap-1 mt-1.5 text-[11px] text-nova-light/50">
+                    <Zap className="w-3 h-3 text-nova-coral/50 shrink-0" />
+                    {d.costPerUse}
+                  </p>
                 </div>
                 {/* Dynamic Logic: Show evaluation criteria if it matches bundle/cost */}
                 <div className="text-xs text-nova-light flex flex-col gap-1">

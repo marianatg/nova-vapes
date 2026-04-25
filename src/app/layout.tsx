@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Sen, Barlow } from "next/font/google";
+import Image from "next/image";
 import "./globals.css";
 import PrelineScript from "@/components/PrelineScript";
 import MotionProvider from "@/components/MotionProvider";
@@ -46,10 +47,8 @@ export default function RootLayout({
             <MiniCart />
             <footer className="border-t border-white/[0.06] py-10 px-6 bg-nova-dark">
               <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-sm text-nova-light">
-                  <div className="w-5 h-5 rounded-full bg-nova-green/20 flex items-center justify-center">
-                    <span className="text-nova-green font-black text-xs">N</span>
-                  </div>
+                <div className="flex items-center gap-3 text-sm text-nova-light">
+                  <Image src="/nova-logo.png" alt="Nova Vapes" width={72} height={22} className="h-[22px] w-auto object-contain" />
                   <span>© 2026 Nova Vapes. All rights reserved.</span>
                 </div>
                 <p className="text-xs text-nova-light">
