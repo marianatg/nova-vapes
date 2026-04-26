@@ -174,7 +174,6 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/80 via-transparent to-transparent" />
             <div className={cn("absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500", ec.overlay)} />
             {product.tag && (
               <div className="absolute top-3 left-3">
@@ -222,7 +221,6 @@ function ProductCard({ product, persona }: { product: Product; persona: string }
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/70 to-transparent" />
           {product.tag && (
             <div className="absolute top-3 left-3">
               <Badge className="bg-nova-coral text-white font-bold text-xs">{product.tag}</Badge>

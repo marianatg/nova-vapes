@@ -63,7 +63,6 @@ function ValueCard({ product }: { product: Product }) {
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/80 via-transparent to-transparent" />
           <div className="absolute inset-0 bg-nova-green/[0.10] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* Tag badge */}

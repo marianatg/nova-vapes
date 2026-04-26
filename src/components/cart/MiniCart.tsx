@@ -9,6 +9,7 @@ import { usePersona } from "@/context/PersonaContext";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { products } from "@/lib/data";
 
 /* ─── Compatibility alert logic ─── */
 function isHighVGConflict(vgRatio: string, resistance: string) {
@@ -17,23 +18,19 @@ function isHighVGConflict(vgRatio: string, resistance: string) {
   return vg >= 70 && ohm >= 1.0;
 }
 
-/* ─── Explorer "Complete the Vibe" suggestions ─── */
-const VIBE_SUGGESTIONS = [
-  {
-    id: "vibe-plum",
-    name: "Plum Bergamot Pod",
-    price: "£12.99",
-    flavor: "Dark & citrusy",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&h=200&auto=format&fit=crop&q=80",
-  },
-  {
-    id: "vibe-alpine",
-    name: "Crisp Alpine Pod",
-    price: "£12.99",
-    flavor: "Snow-pure & airy",
-    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&h=200&auto=format&fit=crop&q=80",
-  },
-];
+/* ─── Explorer "Complete the Vibe" suggestions — real catalog products ─── */
+const VIBE_SLUGS = ["mango-sunrise-pod", "strawberry-fields-pod"];
+const VIBE_SUGGESTIONS = VIBE_SLUGS
+  .map(slug => products.find(p => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => p !== undefined)
+  .map(p => ({
+    id:     p.slug,
+    name:   p.name,
+    price:  `£${p.price.toFixed(2)}`,
+    flavor: p.tagline,
+    image:  p.image,
+    href:   `/product/${p.slug}`,
+  }));
 
 /* ─── Expert Mode ─── */
 function ExpertCart() {
@@ -189,35 +186,37 @@ function ExplorerCart() {
           </motion.div>
         ))}
 
-        {/* Divider */}
-        <div className="h-px bg-white/[0.06]" />
-
-        {/* Complete the Vibe */}
-        <div>
-          <div className="flex items-center gap-2 mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-nova-violet" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-nova-violet">
-              Complete the Vibe
-            </p>
-          </div>
-          <div className="space-y-2.5">
-            {VIBE_SUGGESTIONS.map(s => (
-              <div key={s.id} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] p-2.5 group cursor-pointer hover:border-nova-violet/30 transition-colors">
-                <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0">
-                  <Image src={s.image} alt={s.name} fill className="object-cover" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-nova-light truncate">{s.name}</p>
-                  <p className="text-xs text-nova-light">{s.flavor}</p>
-                </div>
-                <div className="text-right shrink-0">
-                  <p className="text-xs font-semibold text-nova-violet">{s.price}</p>
-                  <p className="text-xs text-nova-light group-hover:text-nova-violet transition-colors">+ Add</p>
-                </div>
+        {/* Complete the Vibe — only shown when cart has items */}
+        {items.length > 0 && (
+          <>
+            <div className="h-px bg-white/[0.06]" />
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <Sparkles className="w-3.5 h-3.5 text-nova-violet" />
+                <p className="text-xs font-semibold uppercase tracking-widest text-nova-violet">
+                  Complete the Vibe
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="space-y-2.5">
+                {VIBE_SUGGESTIONS.filter(s => !items.find(i => i.id === s.id)).map(s => (
+                  <Link key={s.id} href={s.href} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] p-2.5 group hover:border-nova-violet/30 transition-colors">
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0">
+                      <Image src={s.image} alt={s.name} fill className="object-cover" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-semibold text-nova-light truncate">{s.name}</p>
+                      <p className="text-xs text-nova-light">{s.flavor}</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="text-xs font-semibold text-nova-violet">{s.price}</p>
+                      <p className="text-xs text-nova-light group-hover:text-nova-violet transition-colors">View →</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       <CartFooter subtotal={subtotal} total={total} />

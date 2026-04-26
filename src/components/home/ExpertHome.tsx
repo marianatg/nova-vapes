@@ -68,7 +68,48 @@ export function ExpertHome() {
   }
 
   return (
-    <div className={cn("w-full max-w-6xl mx-auto px-6 py-12 space-y-20", compareIds.length > 0 && "pb-28")}>
+    <div className={cn("w-full", compareIds.length > 0 && "pb-28")}>
+
+      {/* ── Full-bleed hero ── */}
+      <div className="relative h-[85vh] min-h-[540px] overflow-hidden">
+        <motion.div
+          className="absolute inset-0"
+          initial={{ scale: 1 }}
+          animate={{ scale: 1.06 }}
+          transition={{ duration: 10, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+        >
+          <Image src="/expert0.jpg" alt="Nova Expert" fill className="object-cover" priority />
+        </motion.div>
+        <div className="absolute inset-0 bg-nova-dark/5" />
+        <div className="absolute inset-0 bg-gradient-to-b from-nova-green/10 via-nova-dark/20 to-nova-dark" />
+
+        <div className="absolute inset-0 flex flex-col justify-end px-6 sm:px-12 pb-14 max-w-3xl">
+          <motion.p {...fadeUp(0)} className="text-xs font-semibold uppercase tracking-[0.35em] text-nova-white mb-4">
+            {metadata.title} · 2026 Lineup
+          </motion.p>
+          <motion.h1 {...fadeUp(0.1)} className="text-5xl sm:text-6xl md:text-7xl font-bold text-white leading-[1.0] tracking-[-0.04em]">
+            Precision.<br />
+            <span className="text-nova-green">Engineered.</span>
+          </motion.h1>
+          <motion.p {...fadeUp(0.2)} className="mt-5 text-nova-light text-base leading-relaxed max-w-xl italic">
+            "{metadata.driver}"
+          </motion.p>
+          <motion.div {...fadeUp(0.3)} className="mt-7 flex gap-4 flex-wrap">
+            <Link href="/category/devices">
+              <Button size="lg" className="bg-nova-green hover:bg-nova-green/90 text-nova-dark font-bold rounded-full px-8">
+                View Specifications
+              </Button>
+            </Link>
+            <Link href="/category/devices">
+              <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 rounded-full px-8 backdrop-blur-sm">
+                Explore Devices
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 py-12 space-y-20">
 
       {/* ── Hero ── */}
       <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -117,8 +158,8 @@ export function ExpertHome() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-nova-green/15"
         >
-          <Image src={PHOTOS.product} alt="Nova Apex" fill className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-tr from-nova-dark/60 to-nova-green/[0.08]" />
+          <Image src="/starterbundle.png" alt="Nova Apex" fill className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-nova-dark/10 to-nova-green/[0.08]" />
           <div className="absolute top-4 left-4 flex gap-2">
             {["ISO 9001", "TPD Compliant", "Lab Verified"].map(t => (
               <Badge key={t} className="bg-nova-green text-nova-dark font-semibold text-xs">{t}</Badge>
@@ -157,7 +198,6 @@ export function ExpertHome() {
                   <Link href={`/product/${d.slug}`}>
                     <div className="relative aspect-[3/2] overflow-hidden">
                       <Image src={d.image} alt={d.name} fill className="object-cover" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/70 to-transparent" />
                     </div>
                   </Link>
                   <div className="p-5 space-y-4">
@@ -223,6 +263,8 @@ export function ExpertHome() {
           <span key={t} className="text-xs text-nova-light font-medium">{t}</span>
         ))}
       </motion.div>
+
+      </div>{/* end max-w-6xl */}
 
       {/* ── Compare bar (fixed bottom) ── */}
       <CompareBar

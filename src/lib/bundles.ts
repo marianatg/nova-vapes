@@ -30,7 +30,7 @@ export const expertBundles: Bundle[] = [
     name:         "Sub-Ohm Master Kit",
     tagline:      "Optimal 0.3Ω performance with high-VG liquid trio",
     tag:          "Best Performance",
-    image:        "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/bundle4.png",
     items: [
       { name: "Nova Apex",             detail: "0.3Ω · 20–80W · 1,800 mAh" },
       { name: "Dark Tobacco Reserve",  detail: "6 mg/mL · 70/30 · 10 mL"   },
@@ -50,7 +50,7 @@ export const expertBundles: Bundle[] = [
     persona:      "expert",
     name:         "Restricted-DTL Setup",
     tagline:      "Balanced airflow and nicotine for the precision vaper",
-    image:        "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/bundle3.png",
     items: [
       { name: "Nova Flow",           detail: "0.6Ω · 15–25W · 1,200 mAh" },
       { name: "Spearmint Breeze",    detail: "3 mg/mL · 70/30 · 10 mL"   },
@@ -69,7 +69,7 @@ export const expertBundles: Bundle[] = [
     persona:      "expert",
     name:         "Pod System Pro Pack",
     tagline:      "Salt-nic efficiency with a calibrated pod device",
-    image:        "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/bundle1.png",
     items: [
       { name: "Nova Cube",         detail: "0.8Ω · 12–20W · 1,000 mAh" },
       { name: "Dark Reserve × 2",  detail: "20 mg/mL · 50/50 · 2 mL"    },
@@ -92,7 +92,7 @@ export const explorerBundles: Bundle[] = [
     name:         "Flavour Discovery Set",
     tagline:      "One device. Five worlds of taste.",
     tag:          "Most Popular",
-    image:        "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&h=800&auto=format&fit=crop&q=80",
+    image:       "/bundle6.png",
     items: [
       { name: "Nova Cube",          detail: "Adjustable box-mod pod"    },
       { name: "Mango Sunrise",      detail: "Tropical ripe mango"       },
@@ -113,7 +113,7 @@ export const explorerBundles: Bundle[] = [
     persona:      "explorer",
     name:         "Tropical Escape",
     tagline:      "Bigger clouds, bolder tropics",
-    image:        "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/tropical.png",
     items: [
       { name: "Nova Flow",        detail: "Top-fill open system"     },
       { name: "Mango & Passion",  detail: "Sun-drenched tropical"    },
@@ -132,7 +132,7 @@ export const explorerBundles: Bundle[] = [
     persona:      "explorer",
     name:         "All-Day Sampler",
     tagline:      "A flavour for every mood, all day long",
-    image:        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/starterbundle.png",
     items: [
       { name: "Nova Bar",          detail: "Slim, draw-activated"        },
       { name: "Virginia Gold",     detail: "Light honeyed tobacco"       },
@@ -156,7 +156,7 @@ export const saverBundles: Bundle[] = [
     name:         "Starter Bundle",
     tagline:      "Everything you need. Nothing you don't.",
     tag:          "Best Entry",
-    image:        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/bundle1.png",
     items: [
       { name: "Nova Bar",     detail: "Pod device — lowest entry cost"  },
       { name: "Arctic Blast", detail: "Top-selling flavour"             },
@@ -176,7 +176,7 @@ export const saverBundles: Bundle[] = [
     persona:      "saver",
     name:         "Refill Economy Pack",
     tagline:      "Cut your monthly spend by up to 60%",
-    image:        "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/bundle3.png",
     items: [
       { name: "Nova Flow",            detail: "Open refill device"          },
       { name: "Dark Tobacco Reserve", detail: "10 mL — 1,800+ puffs"       },
@@ -196,7 +196,7 @@ export const saverBundles: Bundle[] = [
     persona:      "saver",
     name:         "Pod Multipack Deal",
     tagline:      "Stock up and save more per pod",
-    image:        "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&h=800&auto=format&fit=crop&q=80",
+    image:        "/bundle2.png",
     items: [
       { name: "Arctic Blast × 2",    detail: "Best-selling menthol"    },
       { name: "Dark Reserve",        detail: "Rich tobacco"            },
@@ -209,26 +209,6 @@ export const saverBundles: Bundle[] = [
     description:   "The Pod Multipack Deal is for existing Nova device owners who want to stock up smartly. Five pods across four flavour profiles — all covered in one order at a price that beats buying them individually. Mix tobacco, menthol, and fruity. Double up on Arctic Blast (our best-seller) because you'll want the extra.",
     savingsNote:   "5 pods at bundle price: £49.99. Individual: 5 × £12.99 = £64.95. You save £14.96 (23% off). 5 pods = ≈3,000 puffs = ≈£0.017/puff. No device required — pure consumable saving. Best value per pod in the entire range.",
     trustBadges:   ["ISO 9001:2015", "TPD Article 20", "Free Delivery"],
-  },
-  {
-    id:           "saver-ultimate",
-    persona:      "saver",
-    name:         "Ultimate Value Kit",
-    tagline:      "The flagship at a bundle price you won't find elsewhere",
-    image:        "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&h=800&auto=format&fit=crop&q=80",
-    items: [
-      { name: "Nova Apex",            detail: "Flagship refill device"     },
-      { name: "Dark Tobacco Reserve", detail: "10 mL"                     },
-      { name: "Spearmint Breeze",     detail: "10 mL"                      },
-      { name: "Mango & Passion",      detail: "10 mL"                      },
-      { name: "Peach & Raspberry",    detail: "10 mL"                      },
-    ],
-    originalPrice: 129.95,
-    bundlePrice:   104.99,
-    highlight:     "40 mL supply with the best device in the range · ≈ £0.018/puff — best long-term value in the store",
-    description:   "The Ultimate Value Kit pairs the Nova Apex — our highest-spec refill device — with a full month's supply of four premium 70/30 liquids. Buying the Apex alone costs more than this entire kit once you factor in the liquid saving. Over 12 months this bundle saves you £300+ versus buying liquid by the bottle individually.",
-    savingsNote:   "Bundle: £104.99. Buying separately: Apex £69.99 + 4 × £14.99 = £129.95. You save £24.96 (19% off). 40 mL = ≈7,200 puffs = ≈£0.018/puff — the absolute best long-term cost in the range. At average usage: 12 months of refills saves £200+ vs buying 4-bottle packs monthly at full price.",
-    trustBadges:   ["ISO 9001:2015", "TPD Article 20", "SGS Lab Tested", "CE & RoHS", "Free Delivery"],
   },
 ];
 

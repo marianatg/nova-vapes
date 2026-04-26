@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PHOTOS } from "@/lib/unsplash";
 import { usePersona } from "@/context/PersonaContext";
@@ -18,13 +19,13 @@ const editorial = [
     label: "Flavour Story",
     title: "Cedarwood Mint: the forest at dusk",
     body: "We spent three months sourcing Himalayan cedarwood oil for a single flavour. The result is a draw that feels ancient — and completely new.",
-    img: PHOTOS.explorer[0],
+    img: "/explorer2.jpg",
   },
   {
     label: "Behind the Blend",
     title: "How we create a flavour profile",
     body: "From botanical sourcing to lab testing: a look inside the Nova apothecary process.",
-    img: PHOTOS.explorer[2],
+    img: "/explorer3.jpg",
   },
 ];
 
@@ -54,7 +55,7 @@ export function ExplorerHome() {
         <div className="absolute inset-0 bg-gradient-to-b from-nova-violet/40 via-nova-dark/30 to-nova-dark" />
 
         <div className="absolute inset-0 flex flex-col justify-end px-6 sm:px-12 pb-14 max-w-3xl">
-          <motion.p {...fadeIn(0)} className="text-xs font-semibold uppercase tracking-[0.3em] text-nova-violet mb-4">
+          <motion.p {...fadeIn(0)} className="text-xs font-semibold uppercase tracking-[0.3em] text-nova-white mb-4">
             {metadata.title} · 2026 Collection
           </motion.p>
           <motion.h1 {...fadeIn(0.1)} className="text-4xl sm:text-6xl md:text-7xl font-bold text-white leading-[1.0]">
@@ -130,7 +131,7 @@ export function ExplorerHome() {
           <div className="rounded-2xl border border-nova-violet/25 bg-nova-violet/[0.06] overflow-hidden">
             <div className="grid md:grid-cols-2 gap-0">
               <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px] overflow-hidden">
-                <Image src={PHOTOS.product} alt="Flavour of the month" fill className="object-cover" />
+                <Image src="/fresa2.png" alt="Strawberry Fields — Flavour of the Month" fill className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-nova-dark/40 hidden md:block" />
               </div>
               <div className="p-8 md:p-10 flex flex-col justify-center space-y-5">
@@ -139,13 +140,13 @@ export function ExplorerHome() {
                     Flavour of the Month
                   </p>
                   <h3 className="text-3xl font-bold text-white leading-tight">
-                    Plum Bergamot
+                    Strawberry Fields
                   </h3>
-                  <p className="text-nova-violet font-medium mt-1">Dark citrus mystique</p>
+                  <p className="text-nova-violet font-medium mt-1">Fresh, sun-ripened berry</p>
                 </div>
                 <p className="text-nova-light leading-relaxed">
-                  Sun-ripened plum bruised with bergamot oil. Complex, dark, and impossible to
-                  put down. This month's obsession, hand-selected by our master blender.
+                  Picked at peak ripeness, captured in every draw. Bright, natural strawberry
+                  with a clean finish — no candy, no artifice. This month's obsession, hand-selected by our master blender.
                 </p>
                 <div className="flex gap-2 flex-wrap">
                   {/* We can use research criteria as badges here */}
@@ -155,9 +156,11 @@ export function ExplorerHome() {
                     </span>
                   ))}
                 </div>
-                <Button className="bg-nova-violet hover:bg-nova-violet/90 text-white font-semibold rounded-full w-fit px-8">
-                  Shop This Flavour
-                </Button>
+                <Link href="/product/strawberry-fields-pod">
+                  <Button className="bg-nova-violet hover:bg-nova-violet/90 text-white font-semibold rounded-full w-fit px-8">
+                    Shop This Flavour
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>

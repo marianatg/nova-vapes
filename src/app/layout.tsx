@@ -48,7 +48,7 @@ export default function RootLayout({
             <footer className="border-t border-white/[0.06] py-10 px-6 bg-nova-dark">
               <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-3 text-sm text-nova-light">
-                  <Image src="/nova-logo.png" alt="Nova Vapes" width={72} height={22} className="h-[22px] w-auto object-contain" />
+                  <Image src="/nova-logo.png" alt="Nova Vapes" width={120} height={40} className="h-auto w-auto max-h-[40px] object-contain" />
                   <span>© 2026 Nova Vapes. All rights reserved.</span>
                 </div>
                 <p className="text-xs text-nova-light">

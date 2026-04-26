@@ -34,7 +34,7 @@ export function UniversalHero() {
         className="absolute inset-0"
       >
         <Image
-          src="/explorer-hero.jpg"
+          src="/universal0.jpg"
           alt="Nova Vapes — engineered for sensation"
           fill
           className="object-cover object-center"
@@ -43,7 +43,7 @@ export function UniversalHero() {
       </motion.div>
 
       {/* Spotlight overlays — deep dark base + violet atmosphere at top */}
-      <div className="absolute inset-0 bg-nova-dark/45" />
+      <div className="absolute inset-0 bg-nova-dark/15" />
       <div className="absolute inset-0 bg-gradient-to-b from-nova-violet/20 via-transparent to-nova-dark/90" />
 
       {/* Authority badges — top right */}
@@ -81,7 +81,7 @@ export function UniversalHero() {
 
         <motion.p
           {...fadeUp(0.3)}
-          className="mt-2 text-muted-foreground text-base sm:text-lg leading-relaxed max-w-md italic"
+          className="mt-2 text-white text-base sm:text-lg leading-relaxed max-w-md italic"
         >
           "{metadata.driver}"
         </motion.p>
@@ -109,7 +109,7 @@ export function UniversalHero() {
         {/* Motivation pill — staggered last */}
         <motion.span
           {...fadeUp(0.6)}
-          className="mt-6 hidden sm:inline-flex items-center gap-1.5 text-xs text-muted-foreground border border-white/10 rounded-full px-4 py-2 backdrop-blur-sm"
+          className="mt-6 hidden sm:inline-flex items-center gap-1.5 text-xs text-white border border-white/10 rounded-full px-4 py-2 backdrop-blur-sm"
         >
           {metadata.motivation}
         </motion.span>

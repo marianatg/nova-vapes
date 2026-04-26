@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useState, useMemo } from "react";
-import { PHOTOS } from "@/lib/unsplash";
 
 export interface CartItem {
   id: string;
@@ -40,19 +39,7 @@ const TIERS = [
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([
-    {
-      id: "apex-cedar",
-      name: "Nova Apex Pro",
-      sku: "NVP-001-CM",
-      flavor: "Cedarwood Mint",
-      price: 49.99,
-      quantity: 1,
-      image: PHOTOS.product,
-      vgRatio: "70/30",
-      resistance: "1.2 Ω",
-    },
-  ]);
+  const [items, setItems] = useState<CartItem[]>([]);
   const [open, setOpen] = useState(false);
 
   const totalQty = useMemo(() => items.reduce((s, i) => s + i.quantity, 0), [items]);

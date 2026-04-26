@@ -29,12 +29,12 @@ function useCountdown(hours: number) {
 const deals = [
   {
     id: "deal-apex",
-    name: "Nova Apex Pro",
-    original: 49.99,
-    sale: 34.99,
+    name: "Nova Apex",
+    original: 89.99,
+    sale: 62.99,
     save: 30,
     tag: "Deal of the Day",
-    img: PHOTOS.product,
+    img: "/apex.jpg",
     hot: true,
     costPerUse: "< £0.01 / puff · 3,500 puff coil rating",
   },
@@ -45,7 +45,7 @@ const deals = [
     sale: 84.99,
     save: 15,
     tag: "Save 15%",
-    img: PHOTOS.explorer[0],
+    img: "/bundle2.png",
     hot: false,
     costPerUse: "£0.03 / puff · lasts ~10 days",
   },
@@ -56,7 +56,7 @@ const deals = [
     sale: 109.99,
     save: 27,
     tag: "Save 27%",
-    img: PHOTOS.explorer[1],
+    img: "/bundle4.png",
     hot: false,
     costPerUse: "£0.02 / puff · lasts ~20 days",
   },
@@ -67,7 +67,7 @@ const deals = [
     sale: 59.99,
     save: 23,
     tag: "Pod Pack",
-    img: PHOTOS.explorer[2],
+    img: "/bundle5.png",
     hot: false,
     costPerUse: "£0.02 / puff · lasts ~15 days",
   },
@@ -124,7 +124,7 @@ export function SaverHome() {
           transition={{ duration: 10, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
         >
           <Image
-            src={PHOTOS.saver}
+            src="/saver0.jpg"
             alt="Nova Vapes savings"
             fill
             className="object-cover"
@@ -133,12 +133,12 @@ export function SaverHome() {
         </motion.div>
 
         {/* Gradient overlays */}
-        <div className="absolute inset-0 bg-nova-dark/35" />
-        <div className="absolute inset-0 bg-gradient-to-b from-nova-coral/15 via-nova-dark/30 to-nova-dark" />
+        <div className="absolute inset-0 bg-nova-dark/5" />
+        <div className="absolute inset-0 bg-gradient-to-b from-nova-coral/15 via-nova-dark/10 to-nova-dark" />
 
         {/* Copy — left-aligned, pinned to bottom */}
         <div className="absolute inset-0 flex flex-col justify-end px-6 sm:px-12 pb-14 max-w-3xl">
-          <motion.p {...fadeIn(0)} className="text-xs font-semibold uppercase tracking-[0.3em] text-nova-coral mb-4">
+          <motion.p {...fadeIn(0)} className="text-xs font-semibold uppercase tracking-[0.3em] text-nova-white mb-4">
             {metadata.title} · Value Picks
           </motion.p>
 
@@ -147,7 +147,7 @@ export function SaverHome() {
             className="text-5xl sm:text-6xl md:text-7xl font-bold text-white leading-[1.0] tracking-[-0.04em]"
           >
             Save more.<br />
-            <span className="text-nova-coral">Vape better.</span>
+            <span className="text-nova-white">Vape better.</span>
           </motion.h1>
 
           <motion.p {...fadeIn(0.2)} className="mt-5 text-nova-light text-base leading-relaxed max-w-xl italic">
@@ -158,7 +158,7 @@ export function SaverHome() {
           <motion.div {...fadeIn(0.25)} className="mt-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-nova-coral/15 border border-nova-coral/30 px-4 py-1.5">
               <Tag className="w-3.5 h-3.5 text-nova-coral shrink-0" />
-              <span className="text-nova-coral font-semibold text-sm">Up to 29% off bundles today</span>
+              <span className="text-nova-white font-semibold text-sm">Up to 29% off bundles today</span>
             </div>
           </motion.div>
 
@@ -204,7 +204,7 @@ export function SaverHome() {
             <div>
               <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight">
                 30% OFF<br />
-                <span className="text-nova-coral">Nova Apex Pro</span>
+                <span className="text-nova-coral">Nova Apex</span>
               </h1>
               <p className="text-nova-light mt-2 italic">
                 "{metadata.driver}"
@@ -308,7 +308,6 @@ export function SaverHome() {
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/70 to-transparent" />
                 <div className="absolute top-3 left-3">
                   <Badge className={cn(
                     "font-bold text-xs",

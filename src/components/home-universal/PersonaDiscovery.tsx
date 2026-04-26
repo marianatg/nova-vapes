@@ -24,7 +24,7 @@ const PATHS: {
     heading:  "Advanced Tech\n& App Control",
     sub:      "Sub-ohm specs. Verified coil compatibility. Wattage precision that reads like a spec sheet.",
     cta:      "Enter Expert",
-    image:    PHOTOS.product,
+    image:    "/universal1.jpg",
     gradFrom: "from-nova-green/30",
     btnCls:   "bg-nova-green text-nova-dark hover:bg-nova-green/90",
   },
@@ -34,7 +34,7 @@ const PATHS: {
     heading:  "Botanical Flavors\n& Atmosphere",
     sub:      "Curated flavour journeys. Atmospheric hardware. Every draw is a new world to inhabit.",
     cta:      "Enter Explorer",
-    image:    PHOTOS.explorer[1],
+    image:    "/universal2.jpg",
     gradFrom: "from-nova-violet/30",
     btnCls:   "bg-nova-violet text-white hover:bg-nova-violet/90",
   },
@@ -44,7 +44,7 @@ const PATHS: {
     heading:  "Bundles &\nSubscription Value",
     sub:      "Save up to 23% on pre-matched kits. Cost-per-puff maths, done for you.",
     cta:      "Enter Saver",
-    image:    PHOTOS.saver,
+    image:    "/universal3.jpg",
     gradFrom: "from-nova-coral/30",
     btnCls:   "bg-nova-coral text-white hover:bg-nova-coral/90",
   },
@@ -76,7 +76,7 @@ export function PersonaDiscovery() {
         <h2 className="text-4xl font-black tracking-[-0.04em] text-nova-light">
           Every vaper is different.
         </h2>
-        <p className="text-muted-foreground text-sm max-w-md mx-auto">
+        <p className="text-white text-sm max-w-md mx-auto">
           Pick the journey that fits you — your homepage, products, and recommendations change instantly.
         </p>
       </motion.div>
@@ -103,19 +103,19 @@ export function PersonaDiscovery() {
             />
 
             {/* Dark base + persona accent tint + bottom fade */}
-            <div className="absolute inset-0 bg-nova-dark/55" />
+            <div className="absolute inset-0 bg-nova-dark/20" />
             <div className={cn("absolute inset-0 bg-gradient-to-t to-transparent via-transparent", gradFrom)} />
             <div className="absolute inset-0 bg-gradient-to-t from-nova-dark/90 via-nova-dark/20 to-transparent" />
 
             {/* Copy */}
             <div className="absolute inset-0 flex flex-col justify-end p-7 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/55">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white">
                 {eyebrow}
               </p>
               <h3 className="text-3xl font-black tracking-[-0.04em] text-white leading-tight whitespace-pre-line">
                 {heading}
               </h3>
-              <p className="text-sm text-white/65 leading-relaxed">{sub}</p>
+              <p className="text-sm text-white leading-relaxed">{sub}</p>
               <div className={cn(
                 "inline-flex items-center gap-1.5 self-start rounded-full px-5 py-2.5 text-sm font-bold transition-all mt-1",
                 btnCls

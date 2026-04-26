@@ -57,8 +57,8 @@ export function Navbar() {
               src="/nova-logo.png"
               alt="Nova Vapes"
               width={120}
-              height={36}
-              className="h-9 w-auto object-contain"
+              height={40}
+              className="h-auto w-auto max-h-[40px] object-contain"
               priority
             />
           </motion.div>
